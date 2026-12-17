@@ -2194,7 +2194,7 @@ function invCount(){const el=$("invSt2");if(!el)return;let n=0,names=[];
   el.textContent=n?`거래명세서 ${n}장 ✓`:"";el.title=names.filter(Boolean).join("\n");el.classList.toggle("ok",!!n);}
 function adjBody(rows,a,id){const X=id==="cost"?1:0,ex=X?"<td></td>":"";
   // 보관 · 기타 : 제목 · 소계 줄 없이, 가운데 동그란 ＋ 하나로 줄을 더해요
-  const plain=simple()&&a.k==="bill";
+  const plain=false; // 보관 · 기타도 출고처럼 제목 · 작은 ＋ · 소계 줄로 (큰 동그란 ＋ 안 써요)
   const list=rows.map((r,i)=>[r,i]).filter(([r])=>a.k==="bill"?!r.adj:r.adj===a.k);
   // 모선이 붙은 줄(출고 선청구)은 모선마다 작은 제목줄을 달아 묶어 보여요
   let lastSh=null;const hp=id!=="cost"&&hasBal()&&a.k!=="bill";
@@ -2202,8 +2202,8 @@ function adjBody(rows,a,id){const X=id==="cost"?1:0,ex=X?"<td></td>":"";
   return `<tbody class="adj adj-${a.k}${plain?" plain":""}" data-adj="${a.k}">`+(plain?"":`<tr class="adjh"><td></td><td colspan="${7+X}"><b>${a.t}</b></td></tr>`)+
     (list.length?list.map(([r,i])=>shRow(r)+`<tr class="it aj" data-i="${i}">
       <td></td>
-      <td><select data-k="cat" class="cat c-${r.cat}" aria-label="구분">${CATS3.map(c=>`<option${c===r.cat?" selected":""}>${c}</option>`).join("")}</select></td>${plain?"":ex}
-      <td${plain&&X?' colspan="2"':""}>${id!=="cost"&&hasBal()&&a.k!=="bill"?`<span class="own2 pk3"><span class="pkr"><input data-k="ship" data-pick="ship" value="${escA(r.ship||"")}" placeholder="모선명 ▾" autocomplete="off"><input data-k="own" data-pick="owner" value="${escA(r.own||"")}" placeholder="화주명 ▾" autocomplete="off"></span><input data-k="name" data-pick="cargo" value="${escA(r.name)}" placeholder="화물명 ▾" autocomplete="off"></span>`:`${id!=="cost"?`<span class="own2"><textarea rows="1" data-k="own" class="tx own" title="${escA(r.own||"")}" placeholder="청구화주">${escA(r.own||"")}</textarea>`:""}<input data-k="name"${a.k==="pdec"?' list="pbNames"':""} value="${escA(r.name)}" placeholder="${a.k==="pre"?"예: 재고 하역비":a.k==="pbal"?"예: 하역비 선청구 잔액":a.k==="ubal"?"예: 하역비 미청구 잔액":a.k==="pdec"?"예: 하역비 (선청구분)":a.k==="nr"?"예: 항만안전관리비":"예: 하역비"}">${id!=="cost"?"</span>":""}`}</td>
+      <td><select data-k="cat" class="cat c-${r.cat}" aria-label="구분">${CATS3.map(c=>`<option${c===r.cat?" selected":""}>${c}</option>`).join("")}</select></td>
+      <td${X?' colspan="2"':""}>${id!=="cost"&&hasBal()&&a.k!=="bill"?`<span class="own2 pk3"><span class="pkr"><input data-k="ship" data-pick="ship" value="${escA(r.ship||"")}" placeholder="모선명 ▾" autocomplete="off"><input data-k="own" data-pick="owner" value="${escA(r.own||"")}" placeholder="화주명 ▾" autocomplete="off"></span><input data-k="name" data-pick="cargo" value="${escA(r.name)}" placeholder="화물명 ▾" autocomplete="off"></span>`:`${id!=="cost"?`<span class="own2"><textarea rows="1" data-k="own" class="tx own" title="${escA(r.own||"")}" placeholder="청구화주">${escA(r.own||"")}</textarea>`:""}<input data-k="name"${a.k==="pdec"?' list="pbNames"':""} value="${escA(r.name)}" placeholder="${a.k==="pre"?"예: 재고 하역비":a.k==="pbal"?"예: 하역비 선청구 잔액":a.k==="ubal"?"예: 하역비 미청구 잔액":a.k==="pdec"?"예: 하역비 (선청구분)":a.k==="nr"?"예: 항만안전관리비":"예: 하역비"}">${id!=="cost"?"</span>":""}`}</td>
       <td><div class="qty"><input class="r" data-k="qty" value="${fmtQ(r.qty)}" title="${a.k==="pbal"?"남은 재고량":a.k==="pdec"?"이번 달 용역한 물량":"물량"}"><input data-k="unit" value="${escA(r.unit)}" class="unit" placeholder="단위"></div></td>
       <td><input class="r" data-k="price" value="${fmtP(r.price)}"></td>
       <td><input class="r" data-k="amt" readonly tabindex="-1" value="${won(amt(r))}"></td>
