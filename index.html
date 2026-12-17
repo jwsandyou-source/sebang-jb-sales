@@ -2007,7 +2007,7 @@ function draw(id){
 }
 /* 선청구 · 미청구 (수익 표 아래) */
 /* 본선은 「선청구 잔액」 하나 (매출에서 빼요), 출고는 「전월 선청구 잔액」(참고) + 「선청구 감소」(매출에 더해요) */
-const adjs=()=>ADJ.filter(a=>!a.m||a.m===(MODE==="feed"?"out":MODE)); // 출고(다수화주)는 출고와 같은 칸
+const adjs=()=>ADJ.filter(a=>!a.m||a.m===(hasBal()?"out":MODE)); // 출고(다수화주) · 보관 · 기타도 출고와 같은 칸
 const BILL={k:"bill",t:"청구",sg:"",st:"청구 소계"},BILLC={k:"bill",t:"비용",sg:"",st:"비용 소계"};
 const ADJ=[{k:"pre",m:"ship",t:"선청구 증가",d:"청구했지만 재고가 남아 아직 용역을 안 한 만큼 · 매출에서 빼요",sg:"−",st:"증가 소계"},
            {k:"pbal",m:"out",t:"전월 선청구 잔액",d:"지난달까지 미리 청구해 둔 금액 · 참고용이라 매출에 넣지 않아요",sg:"",st:"잔액 소계"},
@@ -2050,24 +2050,25 @@ const CARRY={pre:{to:"pbal",t:"선청구",ship:["pre","bpre"],plus:["pbal"],minu
              un:{to:"ubal",t:"미청구",ship:["un","bun"],plus:["ubal","uinc"],minus:["udec"],man:"bun"}};
 function carryCands(kind){const C=CARRY[kind],pm=prevMon($("closeMon").value),out=[],nm=r=>String(r.name||"").replace(/^.*? · /,"");
   // 선ㆍ미청구 메뉴에 전월 자료가 있으면 그걸로 불러와요 (화주 = 고객(청구화주), 모선명은 작업명에서 뽑아요)
-  {const P=((typeof PB!=="undefined"&&PB[pm])||{})[kind==="pre"?"pre":"un"]||[];
+  const smp=simple(),myCat=MODE_NM[MODE];
+  {const P=(((typeof PB!=="undefined"&&PB[pm])||{})[kind==="pre"?"pre":"un"]||[]).filter(r=>!smp||svcCat(r.svc)===myCat);
    if(P.length){const g=new Map();
      P.forEach(r=>{const v=kind==="pre"?+r.bal:+r.amt;if(!v)return;const sh=pbShip(r.ship)||r.ship,k=nk(sh)+"|"+nk(r.own);let o=g.get(k);
        if(!o){o={x:{ship:sh,cargo:"",owner:r.own||"",mgr:""},lab:`선ㆍ미청구 · ${kind==="pre"?"선청구 잔액":"청구예정금액"}`,rs:[],cg:new Set()};g.set(k,o);}
        if(r.cargo)o.cg.add(r.cargo);o.rs.push({cat:svcCat(r.svc),name:r.cargo||"",qty:0,unit:"",price:0,fixed:v,ship:o.x.ship,memo:r.ship,own:r.own||""});});
      g.forEach(o=>{o.x.cargo=[...o.cg].join(", ");delete o.cg;out.push(o);});
      return {pm,out};}}
-  closings.filter(x=>x.month===pm&&(x.type||"본선")==="본선").forEach(x=>{
+  closings.filter(x=>!smp&&x.month===pm&&(x.type||"본선")==="본선").forEach(x=>{
     const rs=x.rev.filter(r=>C.ship.includes(r.adj)&&amt(r)>0).map(r=>({cat:r.cat,name:nm(r),qty:r.qty,unit:r.unit||"톤",price:r.price,fixed:amt(r),ship:r.ship||x.ship||""}));
     if(rs.length)out.push({x,lab:"본선 · "+(kind==="pre"?"선청구 증가":"미청구 증가"),rs});});
-  closings.filter(x=>x.month===pm&&/^출고/.test(x.type||"")).forEach(x=>{
+  closings.filter(x=>x.month===pm&&(smp?(x.type||"")===myCat:/^출고/.test(x.type||""))).forEach(x=>{
     const g=new Map(),key=r=>(r.ship||x.ship||"")+"|"+r.cat+"|"+nm(r)+"|"+(+r.price||0);
     const put=(r,sg,pre)=>{const k=pre+key(r);let it=g.get(k);if(!it){if(sg<0)return;it={cat:r.cat,name:nm(r),qty:0,unit:r.unit||"톤",price:r.price,fixed:0,ship:r.ship||x.ship||""};g.set(k,it);}it.qty+=sg*(+r.qty||0);it.fixed+=sg*amt(r);};
     x.rev.filter(r=>C.plus.includes(r.adj)).forEach(r=>put(r,1,""));
     x.rev.filter(r=>C.minus.includes(r.adj)).forEach(r=>put(r,-1,""));
     x.rev.filter(r=>r.adj===C.man).forEach(r=>put(r,1,"m|"));
     const rs=[...g.values()].filter(it=>it.fixed>0).map(it=>Object.assign(it,{qty:Math.round(it.qty*1000)/1000}));
-    if(rs.length)out.push({x,lab:"출고 · 마감 후 "+C.t+" 잔액",rs});});
+    if(rs.length)out.push({x,lab:(smp?myCat:"출고")+" · 마감 후 "+C.t+" 잔액",rs});});
   return {pm,out};}
 function openCarry(kind){kind=kind||"pre";const C=CARRY[kind],{pm,out}=carryCands(kind);let m=$("mCarry");
   if(!m){m=document.createElement("div");m.className="modal-bg";m.id="mCarry";
@@ -2142,7 +2143,7 @@ function balRows(plus,minus){const g=new Map(),nm=r=>String(r.name||"").replace(
   const P=[].concat(plus);data.rev.forEach(r=>{if(P.includes(r.adj))put(r,1);else if(minus&&r.adj===minus)put(r,-1);});
   return [...g.values()].map(it=>{it.qty=net?(it.hasQ?Math.round((it.pq-it.mq)*1000)/1000:null):Math.round(it.pq*1000)/1000;if(net&&!it.hasQ)it.price=0;return it;})
     .filter(it=>Math.round(it.amt)||(it.qty&&Math.round(it.qty*1000))).sort((a,b)=>{const o=c=>{const i=["하역","운송","보관","기타"].indexOf(c);return i<0?9:i;};return a.ship.localeCompare(b.ship)||o(a.cat)-o(b.cat);});}
-const balAuto=k=>isOut()?(k==="bpre"?balRows("pbal","pdec"):balRows(["ubal","uinc"],"udec")):MODE==="ship"?(k==="bpre"?balRows("pre"):balRows("un")):[];
+const balAuto=k=>hasBal()?(k==="bpre"?balRows("pbal","pdec"):balRows(["ubal","uinc"],"udec")):MODE==="ship"?(k==="bpre"?balRows("pre"):balRows("un")):[];
 function balDraw(){if(!$("balPre"))return;
   BAL.forEach(({id,k,t})=>{const tb=$(id),A=balAuto(k),M=data.rev.map((r,i)=>[r,i]).filter(([r])=>r.adj===k);let last=null;
     const auto=A.map(r=>{const h=r.ship&&r.ship!==last?`<tr class="shiph"><td></td><td colspan="6"><span>${escA(r.ship)}</span></td></tr>`:"";last=r.ship;
@@ -2174,7 +2175,7 @@ BAL.forEach(({id,k})=>{const tb=$(id);if(!tb)return;
       if(EDIT.has(r)){const f=$(id).querySelector(`tr[data-i="${data.rev.indexOf(r)}"] [data-k="name"]`);if(f)f.focus();}return;}
     const d=e.target.closest(".del");if(d){const r=data.rev[+d.closest("tr").dataset.i];
       askBox("정말 삭제하시겠습니까?",`「${r&&r.name?r.name:"이 줄"}」 줄이 지워져요. 지운 뒤에는 되돌릴 수 없어요.`,[["삭제","del"]],a=>{if(a){const i=data.rev.indexOf(r);if(i>=0){data.rev.splice(i,1);balDraw();}}});return;}
-    const a=e.target.closest("[data-baladd]");if(a){const nr={cat:"하역",adj:k,name:"",qty:0,unit:"톤",price:0,memo:""};EDIT.add(nr);data.rev.push(nr);balDraw();
+    const a=e.target.closest("[data-baladd]");if(a){const nr={cat:simple()?MODE_NM[MODE]:"하역",adj:k,name:"",qty:0,unit:"톤",price:0,memo:""};EDIT.add(nr);data.rev.push(nr);balDraw();
       const trs=tb.querySelectorAll("tr[data-i]");trs[trs.length-1].querySelector('[data-k="name"]').focus();}});});
 /* 출고 : 선청구 감소 줄의 단가는 전월 선청구 잔액에서 따라와요 (직접 고치면 그 값을 써요) */
 const nmz=v=>String(v||"").replace(/^.*? · /,"").replace(/\s+/g,"");
@@ -2196,13 +2197,13 @@ function adjBody(rows,a,id){const X=id==="cost"?1:0,ex=X?"<td></td>":"";
   const plain=simple()&&a.k==="bill";
   const list=rows.map((r,i)=>[r,i]).filter(([r])=>a.k==="bill"?!r.adj:r.adj===a.k);
   // 모선이 붙은 줄(출고 선청구)은 모선마다 작은 제목줄을 달아 묶어 보여요
-  let lastSh=null;const hp=id!=="cost"&&isOut()&&a.k!=="bill";
+  let lastSh=null;const hp=id!=="cost"&&hasBal()&&a.k!=="bill";
   const shRow=r=>{if(!r.ship||r.ship===lastSh)return "";lastSh=r.ship;return `<tr class="shiph"><td></td><td colspan="${7+X}">${hp?`<button type="button" class="shpk" data-pick="ship" data-hdr="${escA(r.ship)}" data-adj="${a.k}" title="눌러서 모선 바꾸기">${escA(r.ship)} <i>▾</i></button>`:`<span>${escA(r.ship)}</span>`}</td></tr>`;};
   return `<tbody class="adj adj-${a.k}${plain?" plain":""}" data-adj="${a.k}">`+(plain?"":`<tr class="adjh"><td></td><td colspan="${7+X}"><b>${a.t}</b></td></tr>`)+
     (list.length?list.map(([r,i])=>shRow(r)+`<tr class="it aj" data-i="${i}">
       <td></td>
       <td><select data-k="cat" class="cat c-${r.cat}" aria-label="구분">${CATS3.map(c=>`<option${c===r.cat?" selected":""}>${c}</option>`).join("")}</select></td>${plain?"":ex}
-      <td${plain&&X?' colspan="2"':""}>${id!=="cost"&&isOut()&&a.k!=="bill"?`<span class="own2 pk3"><span class="pkr"><input data-k="ship" data-pick="ship" value="${escA(r.ship||"")}" placeholder="모선명 ▾" autocomplete="off"><input data-k="own" data-pick="owner" value="${escA(r.own||"")}" placeholder="화주명 ▾" autocomplete="off"></span><input data-k="name" data-pick="cargo" value="${escA(r.name)}" placeholder="화물명 ▾" autocomplete="off"></span>`:`${id!=="cost"?`<span class="own2"><textarea rows="1" data-k="own" class="tx own" title="${escA(r.own||"")}" placeholder="청구화주">${escA(r.own||"")}</textarea>`:""}<input data-k="name"${a.k==="pdec"?' list="pbNames"':""} value="${escA(r.name)}" placeholder="${a.k==="pre"?"예: 재고 하역비":a.k==="pbal"?"예: 하역비 선청구 잔액":a.k==="ubal"?"예: 하역비 미청구 잔액":a.k==="pdec"?"예: 하역비 (선청구분)":a.k==="nr"?"예: 항만안전관리비":"예: 하역비"}">${id!=="cost"?"</span>":""}`}</td>
+      <td${plain&&X?' colspan="2"':""}>${id!=="cost"&&hasBal()&&a.k!=="bill"?`<span class="own2 pk3"><span class="pkr"><input data-k="ship" data-pick="ship" value="${escA(r.ship||"")}" placeholder="모선명 ▾" autocomplete="off"><input data-k="own" data-pick="owner" value="${escA(r.own||"")}" placeholder="화주명 ▾" autocomplete="off"></span><input data-k="name" data-pick="cargo" value="${escA(r.name)}" placeholder="화물명 ▾" autocomplete="off"></span>`:`${id!=="cost"?`<span class="own2"><textarea rows="1" data-k="own" class="tx own" title="${escA(r.own||"")}" placeholder="청구화주">${escA(r.own||"")}</textarea>`:""}<input data-k="name"${a.k==="pdec"?' list="pbNames"':""} value="${escA(r.name)}" placeholder="${a.k==="pre"?"예: 재고 하역비":a.k==="pbal"?"예: 하역비 선청구 잔액":a.k==="ubal"?"예: 하역비 미청구 잔액":a.k==="pdec"?"예: 하역비 (선청구분)":a.k==="nr"?"예: 항만안전관리비":"예: 하역비"}">${id!=="cost"?"</span>":""}`}</td>
       <td><div class="qty"><input class="r" data-k="qty" value="${fmtQ(r.qty)}" title="${a.k==="pbal"?"남은 재고량":a.k==="pdec"?"이번 달 용역한 물량":"물량"}"><input data-k="unit" value="${escA(r.unit)}" class="unit" placeholder="단위"></div></td>
       <td><input class="r" data-k="price" value="${fmtP(r.price)}"></td>
       <td><input class="r" data-k="amt" readonly tabindex="-1" value="${won(amt(r))}"></td>
@@ -2341,7 +2342,11 @@ let drag=null;
 /* 하역 비용의 ＋ : 노임 · 장비 · 노임부대비용 중에서 골라요 */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pmenu]");
   document.querySelectorAll(".pmenu").forEach(m=>{if(!b||m!==b.nextElementSibling)m.hidden=true;});
-  if(b){const m=b.nextElementSibling;m.hidden=!m.hidden;}});
+  if(b){const m=b.nextElementSibling;m.hidden=!m.hidden;
+    // 아래 줄에 가려지지 않게 화면 위에 띄워요
+    if(!m.hidden){const z=(window.ZF?ZF():1),r=b.getBoundingClientRect();m.style.position="fixed";m.style.left=((r.left+r.width/2)/z)+"px";m.style.top=(r.bottom/z+6)+"px";m.style.zIndex="300";
+      const mr=m.getBoundingClientRect();if(mr.bottom>innerHeight-8)m.style.top=((r.top-mr.height)/z-6)+"px";}}});
+window.addEventListener("scroll",()=>document.querySelectorAll(".pmenu").forEach(m=>m.hidden=true),true);
 /* 금액 칸에 「40,364,267-1」처럼 넣으면 계산해서 넣어요 (1원 맞추기) */
 function calcIn(v){const s=String(v).replace(/[,\s원]/g,"").replace(/[−–]/g,"-");if(!s||!/^[-+]?\d+(\.\d+)?([-+]\d+(\.\d+)?)*$/.test(s))return null;
   let t=0;s.match(/[-+]?\d+(\.\d+)?/g).forEach(n=>t+=parseFloat(n));return Math.floor(t);}
@@ -2383,14 +2388,14 @@ function clearMarks(){document.querySelectorAll(".drop-before,.drop-end").forEac
       askBox("정말 삭제하시겠습니까?",`「${r&&r.name?r.name:"이 줄"}」 줄이 지워져요. 지운 뒤에는 되돌릴 수 없어요.`,[["삭제","del"]],
         a=>{if(a){const k=data[id].indexOf(r);if(k>=0){data[id].splice(k,1);draw(id);}}});return;}
     const aa=e.target.closest("[data-adjadd]");if(aa){const k=aa.dataset.adjadd,rows=data[id];
-      {const nr={cat:"하역",name:"",qty:0,unit:k==="bill"||k==="nr"?"":"톤",price:0,memo:""};if(k!=="bill")nr.adj=k;EDIT.add(nr);rows.push(nr);}
+      {const nr={cat:simple()?MODE_NM[MODE]:"하역",name:"",qty:0,unit:k==="nr"?"":"톤",price:0,memo:""};/* 기본 단위 톤 */if(k!=="bill")nr.adj=k;EDIT.add(nr);rows.push(nr);}
       draw(id);
       const trs=tb.querySelectorAll(`tbody[data-adj="${k}"] tr[data-i]`);trs[trs.length-1].querySelector('[data-k="name"]').focus();return;}
     const a=e.target.closest("[data-add]");if(a){const cat=a.dataset.cat,kind=a.dataset.kind,rows=data[id];
       const same=r=>r.cat===cat&&(!kind||kindOf(r)===kind);
       let at=-1;rows.forEach((r,i)=>{if(same(r))at=i;});
       if(at<0)rows.forEach((r,i)=>{if(r.cat===cat)at=i;});
-      const nr={cat,name:"",qty:0,unit:kind==="장비"?"시간":"",price:0,memo:""};if(kind==="장비")Object.assign(nr,{fixed:0,vol:0});if(kind==="부대")Object.assign(nr,{fixed:0});if(kind)nr.kind=kind;EDIT.add(nr);
+      const nr={cat,name:"",qty:0,unit:kind==="장비"?"시간":kind==="부대"?"":"톤",price:0,memo:""};/* 기본 단위는 톤 (칸에서 바꿀 수 있어요) */if(kind==="장비")Object.assign(nr,{fixed:0,vol:0});if(kind==="부대")Object.assign(nr,{fixed:0});if(kind)nr.kind=kind;EDIT.add(nr);
       if(at<0)rows.push(nr);else rows.splice(at+1,0,nr);draw(id);
       const trs=tb.querySelectorAll(`tr[data-i][data-cat="${cat}"]${kind?`[data-kind="${kind}"]`:""}`);trs[trs.length-1].querySelector('[data-k="name"]').focus();}
   });
@@ -2682,7 +2687,8 @@ const isOutStep=st=>/출고|DOOR|도어/i.test(String(st||"")); // 출고상차 
 const stOK=st=>true; // 본선 · 출고를 작업단계로 자동으로 나누지 않아요 (사람이 작업단계 · 작업일자 칸에서 직접 빼요)
 const MODE_NM={ship:"본선",out:"출고",feed:"출고(다수화주)",store:"보관",etc:"기타"};
 const MODE_OF={본선:"ship",출고:"out","출고(다수화주)":"feed","출고(사료)":"feed",보관:"store",기타:"etc"};
-function isOut(){return MODE==="out"||MODE==="feed";} // 출고(다수화주)는 지금은 출고와 같은 화면이에요 (마감은 따로 저장)
+function isOut(){return MODE==="out"||MODE==="feed";}
+function hasBal(){return isOut()||MODE==="store"||MODE==="etc";} // 출고 · 보관 · 기타 : 전월 선청구 잔액 ~ 미청구 감소 칸이 같아요 // 출고(다수화주)는 지금은 출고와 같은 화면이에요 (마감은 따로 저장)
 const simple=()=>MODE==="store"||MODE==="etc"; // 보관 · 기타 : 수익 · 비용 모두 한 칸, 줄마다 용역을 골라요
 const ST={};
 function stash(){ST[MODE]={rev:data.rev,cost:data.cost,picked,shown,curKey,loadedId,mgr:$("vMgr").value,sel:["ship","cargo","owner"].map(k=>[...SEL[k]]),exc:[[...EXC.step],[...EXC.date]]};}
@@ -3172,7 +3178,7 @@ async function printShot(){
   }catch(e){toast("인쇄하지 못했어요",String(e&&e.message||e),true);}
   finally{busy(false);}
 }
-function sumName(){if(document.body.classList.contains("pg-sch")){const m=$("closeMon").value;return `[입항 스케쥴] ${m.slice(2,4)}년 ${+m.slice(5,7)}월`;}if(document.body.classList.contains("pg-hc"))return hcName();if(document.body.classList.contains("pg-pb"))return pbName();const m=$("closeMon").value;return `[월별 실적요약] ${m.slice(2,4)}년 ${+m.slice(5,7)}월 실적 한눈에 보기`;}
+function sumName(){if(document.body.classList.contains("pg-sch")){const m=$("closeMon").value;return `[입항 스케쥴] ${m.slice(2,4)}년 ${+m.slice(5,7)}월`;}if(document.body.classList.contains("pg-hc"))return hcName();if(document.body.classList.contains("pg-pb"))return pbName();const m=$("closeMon").value;return `[월별 실적요약] ${m.slice(2,4)}년 ${+m.slice(5,7)}월 실적 요약`;}
 function busy(on){const b=$("btnPdf");b.disabled=on;b.innerHTML=on?"⏳ 만드는 중…":"📄 PDF 저장";["smPdf","smPrint","btnPrint","scPdf","scPrint"].forEach(i=>$(i)&&($(i).disabled=on));}
 $("btnPdf").onclick=savePdf;
 /* 고급 알림 */
@@ -3216,7 +3222,7 @@ function showPage(pg){
   if(MODE_NM[pg])setMode(pg);
   document.querySelectorAll("#docks [data-pg]").forEach(b=>{const on=b.dataset.pg===pg;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   if(pg==="sum")document.querySelectorAll("#docks [data-pg]").forEach(b=>{if(b.dataset.pg!=="sum")b.classList.remove("on");});
-  document.body.classList.toggle("pg-sum",pg==="sum");$("closeWord").textContent=pg==="sum"?"실적 한눈에 보기":"마감";$("pgSum").hidden=pg!=="sum";
+  document.body.classList.toggle("pg-sum",pg==="sum");$("closeWord").textContent=pg==="sum"?"실적 요약":"마감";$("pgSum").hidden=pg!=="sum";
   if(pg==="sum")drawSummary();
   const pb=pg==="pb";document.body.classList.toggle("pg-pb",pb);$("pgPb").hidden=!pb;
   if(pb){document.body.classList.add("pg-sum");$("pgSum").hidden=true;$("closeWord").textContent="선ㆍ미청구";drawPb();}
