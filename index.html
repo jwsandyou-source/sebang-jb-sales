@@ -1452,6 +1452,44 @@ html.authed #loginGate{display:none}
 .tdsum i{width:1px;height:22px;background:rgba(255,255,255,.35)}
 .tdsum:hover{color:#fff}
 .tdsum .late b{color:#ff6b6b}
+#balPre,#balUn{table-layout:fixed;width:100%}
+/* 필터 막대 */
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}.fbar:empty{display:none}
+.fbar>b{font-size:14px;margin-right:4px}
+.fbar select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--bg);color:var(--ink);max-width:220px;cursor:pointer}
+.fbar select.on{border-color:var(--sea);color:var(--sea);font-weight:700;background:color-mix(in srgb,var(--sea) 8%,var(--bg))}
+.fbar .frs{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer}
+.fbar .fpr{display:none}
+.fnote{font-weight:500;color:var(--sea)}
+body.cap .fbar select,body.cap .fbar .frs{display:none}body.cap .fbar .fpr{display:inline;font-size:14px}body.cap .fbar:not(:has(select.on)){display:none}
+@media print{.fbar select,.fbar .frs{display:none}.fbar .fpr{display:inline}.fbar:not(:has(select.on)){display:none}}
+/* 엑셀로 입력하기 */
+.xlin{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 5px;margin-left:8px;vertical-align:middle;white-space:nowrap;border:1px solid #1d6f42;border-radius:999px;background:var(--bg);color:#1d6f42;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.xlin i{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:4px;background:#1d6f42;color:#fff;font-style:normal;font-size:11px;font-weight:800}
+.xlin:hover{background:#1d6f42;color:#fff}.xlin:hover i{background:#fff;color:#1d6f42}
+body.cap .xlin{display:none}@media print{.xlin{display:none}}
+.modal.axm{width:min(1500px,calc(var(--vw,1vw)*92));max-width:none;height:calc(var(--vh,1vh)*86);display:flex;flex-direction:column;overflow:hidden}
+.axlogo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#1d6f42;color:#fff;font-size:13px;font-weight:800;margin-right:10px;vertical-align:-3px}
+.axb{display:flex;align-items:center;gap:6px;padding:12px 22px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mute)}.axb>span:first-child{flex:1;min-width:0;line-height:1.5}.axb .sp{display:none}
+.axb .btn{white-space:nowrap;flex-shrink:0}.axb .btn:disabled{opacity:.4;cursor:default}
+.axw{flex:1;overflow:auto;min-height:0;margin:14px 22px 10px;border:1px solid #c6cdd6;border-radius:6px;background:#fff}
+.axt{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px;color:#1f2933}
+.axt th{position:sticky;background:#f3f5f7;color:#5b6773;font-weight:600;font-size:13px;height:30px;padding:0 10px;border-right:1px solid #dfe3e8;border-bottom:1px solid #c6cdd6;text-align:left;z-index:2;white-space:nowrap}
+.axt tr.axl th{top:0;height:24px;font-size:11.5px;font-weight:600;color:#8a95a1;text-align:center;background:#eef1f4;border-bottom:1px solid #dfe3e8}
+.axt tr.axh th{top:24px;color:#1f2933;text-align:center}
+.axt input.c{text-align:center}
+.axt th:first-child,.axt td.n{position:sticky;left:0;z-index:3;text-align:center;padding:0}
+.axt td{height:30px;padding:0;border-right:1px solid #e6e9ed;border-bottom:1px solid #e6e9ed;background:#fff}
+.axt td.n{background:#f3f5f7;color:#8a95a1;font-size:12px;border-right:1px solid #c6cdd6;z-index:1}
+.axt th:last-child,.axt td.dx{border-right:0}
+.axt input{display:block;width:100%;height:30px;box-sizing:border-box;border:0;background:transparent;font:inherit;padding:0 10px;color:inherit;outline:none}
+.axt input.r{text-align:right;font-variant-numeric:tabular-nums}
+.axt input::placeholder{color:#a3adb8}
+.axt input:focus{box-shadow:inset 0 0 0 2px #1d6f42;background:#fff}
+.axt tbody tr:hover td:not(.n){background:#f8faf9}
+.axt tbody tr:focus-within td.n{background:#e3efe7;color:#1d6f42;font-weight:700}
+.axt td.dx{text-align:center}.axt .sx{border:0;background:none;color:#b3bcc6;cursor:pointer;width:100%;height:30px;opacity:0}
+.axt tbody tr:hover .sx{opacity:1}.axt .sx:hover{color:#e5484d}
 .smmg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}.smmg:empty{display:none}
 .smmg>b{font-size:14px;margin-right:6px}
 #pgSum>#smMgrBar+.kpi{margin-top:0!important}
@@ -1464,12 +1502,11 @@ body.cap .smmg button:not(.on){display:none}body.cap .smmg button.on{background:
 #scTbl thead th:first-child{white-space:nowrap;padding-left:6px;padding-right:6px;text-align:center}
 .okO{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2.5px solid #16b364;color:transparent;font-size:0;vertical-align:middle}
 .smt .feedtg{margin-left:6px;font-size:11px;font-weight:700;color:#0ea5a4;border:1px solid #0ea5a4;border-radius:999px;padding:0 6px;vertical-align:1px}
-#invSums{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 0;justify-content:flex-end}
-#invSums:empty{display:none}
-#invSums .is{display:inline-flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
-#invSums .is b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
-#invSums .is em{font-style:normal;font-weight:700;color:var(--ink)}
-body.cap #invSums{display:none}@media print{#invSums{display:none}}
+#revTbl tr.invsr td{padding:8px 0 10px;border-bottom:0;background:none}
+.invs{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:flex-end}
+.invs .is{display:inline-flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.invs .is b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.invs .is em{font-style:normal;font-weight:700;color:var(--ink)}
 @media print{.tdsum{display:none!important}}
 .todo-btn{margin-right:22px;display:inline-flex;align-items:center;gap:8px}
 .todo-btn+.clockbox.mini{margin-left:0}
@@ -1764,7 +1801,6 @@ body.cap .shiph .shpk i{display:none}
     <div class="grpitems" id="grpItems">
       <button type="button" class="on" data-pg="ship" style="--dc:#2f80ed" aria-current="page"><i></i><span>본선</span></button>
       <button type="button" data-pg="out" style="--dc:#16b364"><i></i><span>출고</span></button>
-      <button type="button" data-pg="feed" style="--dc:#0ea5a4"><i></i><span>출고(다수화주)</span></button>
       <button type="button" data-pg="store" style="--dc:#f5a00b"><i></i><span>보관</span></button>
       <button type="button" data-pg="etc" style="--dc:#a855f7"><i></i><span>기타</span></button>
     </div>
@@ -1827,7 +1863,6 @@ body.cap .shiph .shpk i{display:none}
           <thead><tr><th style="width:26px" aria-label="순서"></th><th style="width:64px">구분</th><th style="width:25%"><span class="own2"><span class="own">청구화주</span><span>항목</span></span></th><th style="width:20.5%">청구물량</th><th style="width:11.5%">단가</th><th style="width:15%">수익합계</th><th>비고</th><th style="width:58px"></th></tr></thead>
           <tfoot><tr class="total"><td></td><td>합계</td><td></td><td></td><td></td><td class="r" id="revSum"></td><td></td><td></td></tr></tfoot>
         </table>
-        <div id="invSums"></div>
       </div>
     </section>
       <section class="side"><div class="side-h"><h2>비용</h2><button type="button" class="hbtn ico" id="allBtn2" title="비용 파일 불러오기 (노임 · 장비 · 부대 · 운송)" aria-label="비용 파일 불러오기"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.8v8M4.8 6.8 8 10l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 10.5v2.2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="hst" id="allSt2"></span><button type="button" class="hbtn xlb" id="xlBtn" title="올린 노임 · 장비 엑셀을 그대로 띄워서 필터로 골라 넣어요">엑셀에서 고르기</button><label class="hcsel" id="hcSelBox" title="비용은 월별 하역 비용에 저장된 자료로 채워져요"><span>월별 하역 비용</span><select id="hcMonSel" aria-label="비용에 쓸 월별 하역 비용 달"></select></label><b id="costHead"></b></div>
@@ -1842,8 +1877,8 @@ body.cap .shiph .shpk i{display:none}
     </div>
     <section class="balsec" id="balSec"><div class="side-h"><h2>선미청구 내역</h2></div>
       <div class="split bal2">
-        <section class="side"><h3 class="balt">마감 후 선청구 잔액</h3><div class="inv"><table class="wt" id="balPre"><thead><tr><th style="width:26px" aria-label="순서"></th><th style="width:70px">구분</th><th>항목</th><th style="width:25%">물량</th><th style="width:15%">단가</th><th style="width:18%">금액</th><th style="width:58px"></th></tr></thead><tbody></tbody><tfoot><tr class="total"><td></td><td>합계</td><td></td><td></td><td></td><td class="r" data-bt></td><td></td></tr></tfoot></table></div></section>
-        <section class="side"><h3 class="balt">마감 후 미청구 잔액</h3><div class="inv"><table class="wt" id="balUn"><thead><tr><th style="width:26px" aria-label="순서"></th><th style="width:70px">구분</th><th>항목</th><th style="width:25%">물량</th><th style="width:15%">단가</th><th style="width:18%">금액</th><th style="width:58px"></th></tr></thead><tbody></tbody><tfoot><tr class="total"><td></td><td>합계</td><td></td><td></td><td></td><td class="r" data-bt></td><td></td></tr></tfoot></table></div></section>
+        <section class="side"><h3 class="balt">마감 후 선청구 잔액</h3><div class="inv"><table class="wt" id="balPre"><thead><tr><th style="width:26px" aria-label="순서"></th><th style="width:92px">구분</th><th>항목</th><th style="width:22%">물량</th><th style="width:14%">단가</th><th style="width:17%">금액</th><th style="width:58px"></th></tr></thead><tbody></tbody><tfoot><tr class="total"><td></td><td>합계</td><td></td><td></td><td></td><td class="r" data-bt></td><td></td></tr></tfoot></table></div></section>
+        <section class="side"><h3 class="balt">마감 후 미청구 잔액</h3><div class="inv"><table class="wt" id="balUn"><thead><tr><th style="width:26px" aria-label="순서"></th><th style="width:92px">구분</th><th>항목</th><th style="width:22%">물량</th><th style="width:14%">단가</th><th style="width:17%">금액</th><th style="width:58px"></th></tr></thead><tbody></tbody><tfoot><tr class="total"><td></td><td>합계</td><td></td><td></td><td></td><td class="r" data-bt></td><td></td></tr></tfoot></table></div></section>
       </div>
     </section>
     <section id="pgHome" class="pghome" hidden>
@@ -1871,6 +1906,7 @@ body.cap .shiph .shpk i{display:none}
       <div class="sc-kpi" id="scKpi"></div>
       <div class="sc-bar"><input type="search" class="sc-q" id="scQ" placeholder="모선 · 화물 · 화주 · 담당 찾기" autocomplete="off"><span class="sp"></span><span class="sc-meta" id="scMeta"></span>
         <button type="button" class="scb save" id="scSave">💾 데이터 저장하기</button><button type="button" class="scb" id="scImp" title="모선 스케쥴 엑셀 불러오기">📂 엑셀 불러오기</button><input type="file" id="scFile" accept=".xlsx,.xls" hidden><button type="button" class="scb" id="scPdf">📄 PDF 저장</button><button type="button" class="scb" id="scPrint">🖨 인쇄</button></div>
+      <div class="fbar" id="scFbar"></div>
       <table class="sct" id="scTbl"><colgroup><col style="width:46px"><col style="width:108px"><col style="width:92px"><col style="width:12%"><col style="width:10%"><col><col style="width:86px"><col style="width:78px"><col style="width:104px"><col style="width:128px"><col style="width:84px"><col style="width:13%"><col style="width:32px"></colgroup>
         <thead><tr><th class="c" title="본선 마감을 저장했으면 ○">마감</th><th>입항일</th><th>작업종료</th><th>화주명</th><th>화물명</th><th>모선명</th><th class="r">물동량</th><th class="r">단가</th><th class="r">할증</th><th class="r">예상매출액</th><th>담당자</th><th>비고</th><th></th></tr></thead>
         <tfoot><tr id="scShipSum"></tr></tfoot></table>
@@ -1892,7 +1928,7 @@ body.cap .shiph .shpk i{display:none}
       <div class="smbox pbbox"><table class="smt pbt" id="pbTbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
     </section>
     <section id="pgSum" class="pgsum" hidden>
-      <div class="smmg" id="smMgrBar"></div>
+      <div class="fbar" id="smMgrBar"></div>
       <div class="kpi" id="smKpi"></div>
       <div class="smbox" style="--dc:#1d6f9f"><div class="smh"><b><i></i>본선</b><span id="smNote"></span></div>
         <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:112px">기타</th></tr></thead><tbody id="smBody" class="smb"></tbody><tfoot id="smFoot"></tfoot></table></div>
@@ -2017,7 +2053,7 @@ const ADJ=[{k:"pre",m:"ship",t:"선청구 증가",d:"청구했지만 재고가 �
            {k:"udec",m:"out",t:"미청구 감소",d:"",sg:"−",st:"감소 소계"},
            {k:"un",m:"ship",t:"미청구 증가",d:"이번 달 용역은 했지만 다음에 청구할 만큼 · 매출에 더해요",sg:"+",st:"증가 소계"},
            {k:"nr",m:"ship",t:"미인식 수입",d:"청구는 하지만 우리 수입이 아닌 금액(항만안전관리비 등) · 매출에 넣지 않아요",sg:"",st:"미인식 소계"}];
-const sAmt=r=>r.adj==="nr"||r.adj==="pbal"||r.adj==="ubal"||r.adj==="bpre"||r.adj==="bun"?0:(r.adj==="pre"||r.adj==="udec"?-1:1)*amt(r); // 미인식 수입은 매출에 넣지 않아요
+const sAmt=r=>r.adj==="nr"||r.adj==="pbal"||r.adj==="ubal"||r.adj==="bpre"||r.adj==="bun"?0:r.adj==="pre"&&r.ded!=null?-r.ded:r.adj==="pdec"&&r.balAuto?-amt(r):(r.adj==="pre"||r.adj==="udec"?-1:1)*amt(r); // 본선 자동 선청구 증가 : 표시는 (청구 − 마감 후 잔액), 매출에서는 마감 후 잔액만큼 빼요 // 미인식 수입은 매출에 넣지 않아요
 /* 거래명세서의 항만안전관리비는 미인식 수입으로 한 번 더 넣어 매출에서 빼요 */
 const NR_ITEMS=["항만안전관리비"];
 const isNR=r=>!r.adj&&NR_ITEMS.some(n=>String(r.name).replace(/\s+/g,"").includes(n));
@@ -2059,14 +2095,19 @@ function carryCands(kind){const C=CARRY[kind],pm=prevMon($("closeMon").value),ou
      g.forEach(o=>{o.x.cargo=[...o.cg].join(", ");delete o.cg;out.push(o);});
      return {pm,out};}}
   closings.filter(x=>!smp&&x.month===pm&&(x.type||"본선")==="본선").forEach(x=>{
-    const rs=x.rev.filter(r=>C.ship.includes(r.adj)&&amt(r)>0).map(r=>({cat:r.cat,name:nm(r),qty:r.qty,unit:r.unit||"톤",price:r.price,fixed:amt(r),ship:r.ship||x.ship||""}));
-    if(rs.length)out.push({x,lab:"본선 · "+(kind==="pre"?"선청구 증가":"미청구 증가"),rs});});
+    // 마감 후 잔액을 직접 넣은 본선 마감은 그 줄(마감 후 잔액)을 그대로 넘겨요
+    const man=x.rev.filter(r=>r.adj===C.man&&String(r.name||"").trim()&&amt(r)>0);
+    const src=man.length?man:x.rev.filter(r=>C.ship.includes(r.adj)&&!r.balAuto&&amt(r)>0);
+    const rs=src.map(r=>({cat:r.cat,name:nm(r),qty:r.qty,unit:r.unit||"톤",price:r.price,fixed:amt(r),ship:r.ship||x.ship||"",own:r.own||""}));
+    if(rs.length)out.push({x,lab:"본선 · "+(man.length?"마감 후 "+C.t+" 잔액":(kind==="pre"?"선청구 증가":"미청구 증가")),rs});});
   closings.filter(x=>x.month===pm&&(smp?(x.type||"")===myCat:/^출고/.test(x.type||""))).forEach(x=>{
     const g=new Map(),key=r=>(r.ship||x.ship||"")+"|"+r.cat+"|"+nm(r)+"|"+(+r.price||0);
     const put=(r,sg,pre)=>{const k=pre+key(r);let it=g.get(k);if(!it){if(sg<0)return;it={cat:r.cat,name:nm(r),qty:0,unit:r.unit||"톤",price:r.price,fixed:0,ship:r.ship||x.ship||""};g.set(k,it);}it.qty+=sg*(+r.qty||0);it.fixed+=sg*amt(r);};
-    x.rev.filter(r=>C.plus.includes(r.adj)).forEach(r=>put(r,1,""));
-    x.rev.filter(r=>C.minus.includes(r.adj)).forEach(r=>put(r,-1,""));
-    x.rev.filter(r=>r.adj===C.man).forEach(r=>put(r,1,"m|"));
+    const man=x.rev.filter(r=>r.adj===C.man&&String(r.name||"").trim());
+    if(man.length&&kind==="pre")man.forEach(r=>put(r,1,""));   // 마감 후 잔액을 직접 넣은 마감은 그 줄이 곧 잔액이에요
+    else{x.rev.filter(r=>C.plus.includes(r.adj)).forEach(r=>put(r,1,""));
+      x.rev.filter(r=>C.minus.includes(r.adj)).forEach(r=>put(r,r.balAuto?1:-1,""));   // 자동 선청구 증가(−)는 그대로 더해요
+      x.rev.filter(r=>r.adj===C.man).forEach(r=>put(r,1,"m|"));}
     const rs=[...g.values()].filter(it=>it.fixed>0).map(it=>Object.assign(it,{qty:Math.round(it.qty*1000)/1000}));
     if(rs.length)out.push({x,lab:(smp?myCat:"출고")+" · 마감 후 "+C.t+" 잔액",rs});});
   return {pm,out};}
@@ -2143,20 +2184,20 @@ function balRows(plus,minus){const g=new Map(),nm=r=>String(r.name||"").replace(
   const P=[].concat(plus);data.rev.forEach(r=>{if(P.includes(r.adj))put(r,1);else if(minus&&r.adj===minus)put(r,-1);});
   return [...g.values()].map(it=>{it.qty=net?(it.hasQ?Math.round((it.pq-it.mq)*1000)/1000:null):Math.round(it.pq*1000)/1000;if(net&&!it.hasQ)it.price=0;return it;})
     .filter(it=>Math.round(it.amt)||(it.qty&&Math.round(it.qty*1000))).sort((a,b)=>{const o=c=>{const i=["하역","운송","보관","기타"].indexOf(c);return i<0?9:i;};return a.ship.localeCompare(b.ship)||o(a.cat)-o(b.cat);});}
-const balAuto=k=>hasBal()?(k==="bpre"?balRows("pbal","pdec"):balRows(["ubal","uinc"],"udec")):MODE==="ship"?(k==="bpre"?balRows("pre"):balRows("un")):[];
+const balAuto=k=>hasBal()?(k==="bpre"?[] /* 출고 · 보관 · 기타 : 마감 후 선청구 잔액은 직접(Excel) 넣어요 — 전월 잔액 숫자를 그대로 다시 보여 주지 않아요 */:balRows(["ubal","uinc"],"udec")):MODE==="ship"?(k==="bpre"?(data.rev.some(r=>r.adj==="bpre")?[]:balRows("pre")):balRows("un")):[];
 function balDraw(){if(!$("balPre"))return;
   BAL.forEach(({id,k,t})=>{const tb=$(id),A=balAuto(k),M=data.rev.map((r,i)=>[r,i]).filter(([r])=>r.adj===k);let last=null;
     const auto=A.map(r=>{const h=r.ship&&r.ship!==last?`<tr class="shiph"><td></td><td colspan="6"><span>${escA(r.ship)}</span></td></tr>`:"";last=r.ship;
       return h+`<tr class="it bl"><td></td><td><span class="gl c-${escA(r.cat)}">${escA(r.cat)}</span></td><td>${escA(r.name)}</td><td class="r">${r.qty==null?"":`${fmtQ(r.qty)} <small>${escA(r.unit)}</small>`}</td><td class="r">${r.price?fmtP(r.price):""}</td><td class="r${r.amt<0?" neg":""}">${r.amt<0?"−":""}${won(Math.abs(Math.round(r.amt)))}</td><td></td></tr>`;}).join("");
-    const man=M.map(([r,i])=>`<tr class="it aj" data-i="${i}"><td></td>
+    let lastM=null;const man=M.map(([r,i])=>{const h=r.ship&&r.ship!==lastM?`<tr class="shiph"><td></td><td colspan="6"><span>${escA(r.ship)}</span>${r.own?` <small>· ${escA(r.own)}</small>`:""}</td></tr>`:"";if(r.ship)lastM=r.ship;return h+`<tr class="it aj" data-i="${i}"><td></td>
       <td><select data-k="cat" class="cat c-${r.cat}" aria-label="구분">${CATS3.map(c=>`<option${c===r.cat?" selected":""}>${c}</option>`).join("")}</select></td>
       <td><input data-k="name" value="${escA(r.name)}" placeholder="예: 하역비"></td>
       <td><div class="qty"><input class="r" data-k="qty" value="${fmtQ(r.qty)}"><input data-k="unit" value="${escA(r.unit)}" class="unit" placeholder="단위"></div></td>
       <td><input class="r" data-k="price" value="${fmtP(r.price)}"></td>
       <td><input class="r" data-k="amt" value="${won(amt(r))}"></td>
-      <td class="act"><button class="edt" title="이 줄 고치기">수정</button><button class="del" title="이 줄 지우기" aria-label="이 줄 지우기">✕</button></td></tr>`).join("");
+      <td class="act"><button class="edt" title="이 줄 고치기">수정</button><button class="del" title="이 줄 지우기" aria-label="이 줄 지우기">✕</button></td></tr>`;}).join("");
     tb.tBodies[0].innerHTML=(auto||man?auto+man:`<tr class="it empty"><td></td><td colspan="6" class="none"></td></tr>`)+
-      `<tr class="gf adjf"><td></td><td></td><td colspan="3" class="pc"><button class="plus sm" data-baladd="${k}" title="${t} 줄 추가" aria-label="${t} 줄 추가">＋</button></td><td></td><td></td></tr>`;
+      `<tr class="gf adjf"><td></td><td></td><td colspan="3" class="pc"><button class="plus sm" data-baladd="${k}" title="${t} 줄 추가" aria-label="${t} 줄 추가">＋</button>${k==="bpre"&&(hasBal()||MODE==="ship")?`<button type="button" class="xlin" data-balxl="bpre" title="엑셀에서 복사(Ctrl+C)해서 붙여넣기(Ctrl+V)"><i aria-hidden="true">X</i>Excel</button>`:""}</td><td></td><td></td></tr>`;
     tb.querySelectorAll("tr[data-i]").forEach(tr=>{const r=data.rev[+tr.dataset.i],on=EDIT.has(r);tr.classList.toggle("editing",on);
       tr.querySelectorAll("input,textarea").forEach(x=>{x.readOnly=!on;x.tabIndex=on?0:-1;});tr.querySelectorAll("select").forEach(x=>x.disabled=!on);
       const b=tr.querySelector(".edt");b.textContent=on?"완료":"수정";b.classList.toggle("on",on);});
@@ -2166,7 +2207,7 @@ function balTot(id,k){const tot=balAuto(k).reduce((a,r)=>a+Math.round(r.amt),0)+
 BAL.forEach(({id,k})=>{const tb=$(id);if(!tb)return;
   tb.addEventListener("input",e=>{const t=e.target,f=t.dataset.k,tr=t.closest("tr[data-i]");if(!f||!tr)return;const r=data.rev[+tr.dataset.i];
     if(f==="amt"){const v=calcIn(t.value);if(v!=null){r.fixed=v;balTot(id,k);}return;}
-    r[f]=(f==="qty"||f==="price")?num(t.value):t.value;if(f==="cat")t.className="cat c-"+t.value;
+    r[f]=(f==="qty"||f==="price")?num(t.value):t.value;if(f==="cat"){t.className="cat c-"+t.value;delete r.catAuto;}
     if(f==="qty"||f==="price"){delete r.fixed;const a=tr.querySelector('[data-k="amt"]');if(a)a.value=won(amt(r));}balTot(id,k);});
   tb.addEventListener("change",e=>{const t=e.target,f=t.dataset.k,tr=t.closest("tr[data-i]");if(!tr)return;const r=data.rev[+tr.dataset.i];
     if(f==="amt")t.value=won(amt(r));if(f==="qty")t.value=fmtQ(r.qty);if(f==="price")t.value=fmtP(r.price);});
@@ -2174,7 +2215,7 @@ BAL.forEach(({id,k})=>{const tb=$(id);if(!tb)return;
     const ed=e.target.closest(".edt");if(ed){const tr=ed.closest("tr[data-i]"),r=data.rev[+tr.dataset.i];if(EDIT.has(r))EDIT.delete(r);else EDIT.add(r);balDraw();
       if(EDIT.has(r)){const f=$(id).querySelector(`tr[data-i="${data.rev.indexOf(r)}"] [data-k="name"]`);if(f)f.focus();}return;}
     const d=e.target.closest(".del");if(d){const r=data.rev[+d.closest("tr").dataset.i];
-      askBox("정말 삭제하시겠습니까?",`「${r&&r.name?r.name:"이 줄"}」 줄이 지워져요. 지운 뒤에는 되돌릴 수 없어요.`,[["삭제","del"]],a=>{if(a){const i=data.rev.indexOf(r);if(i>=0){data.rev.splice(i,1);balDraw();}}});return;}
+      askBox("정말 삭제하시겠습니까?",`「${r&&r.name?r.name:"이 줄"}」 줄이 지워져요. 지운 뒤에는 되돌릴 수 없어요.`,[["삭제","del"]],a=>{if(a){const i=data.rev.indexOf(r);if(i>=0){data.rev.splice(i,1);window.__drawTbl("rev");balDraw();}}});return;} // 마감 후 잔액을 지우면 선청구 증가도 바로 다시 계산 (지운 만큼 사라져요)
     const a=e.target.closest("[data-baladd]");if(a){const nr={cat:simple()?MODE_NM[MODE]:"하역",adj:k,name:"",qty:0,unit:"톤",price:0,memo:""};EDIT.add(nr);data.rev.push(nr);balDraw();
       const trs=tb.querySelectorAll("tr[data-i]");trs[trs.length-1].querySelector('[data-k="name"]').focus();}});});
 /* 출고 : 선청구 감소 줄의 단가는 전월 선청구 잔액에서 따라와요 (직접 고치면 그 값을 써요) */
@@ -2204,8 +2245,8 @@ function adjBody(rows,a,id){const X=id==="cost"?1:0,ex=X?"<td></td>":"";
       <td></td>
       <td><select data-k="cat" class="cat c-${r.cat}" aria-label="구분">${CATS3.map(c=>`<option${c===r.cat?" selected":""}>${c}</option>`).join("")}</select></td>
       <td${X?' colspan="2"':""}>${id!=="cost"&&hasBal()&&a.k!=="bill"?`<span class="own2 pk3"><span class="pkr"><input data-k="ship" data-pick="ship" value="${escA(r.ship||"")}" placeholder="모선명 ▾" autocomplete="off"><input data-k="own" data-pick="owner" value="${escA(r.own||"")}" placeholder="화주명 ▾" autocomplete="off"></span><input data-k="name" data-pick="cargo" value="${escA(r.name)}" placeholder="화물명 ▾" autocomplete="off"></span>`:`${id!=="cost"?`<span class="own2"><textarea rows="1" data-k="own" class="tx own" title="${escA(r.own||"")}" placeholder="청구화주">${escA(r.own||"")}</textarea>`:""}<input data-k="name"${a.k==="pdec"?' list="pbNames"':""} value="${escA(r.name)}" placeholder="${a.k==="pre"?"예: 재고 하역비":a.k==="pbal"?"예: 하역비 선청구 잔액":a.k==="ubal"?"예: 하역비 미청구 잔액":a.k==="pdec"?"예: 하역비 (선청구분)":a.k==="nr"?"예: 항만안전관리비":"예: 하역비"}">${id!=="cost"?"</span>":""}`}</td>
-      <td><div class="qty"><input class="r" data-k="qty" value="${fmtQ(r.qty)}" title="${a.k==="pbal"?"남은 재고량":a.k==="pdec"?"이번 달 용역한 물량":"물량"}"><input data-k="unit" value="${escA(r.unit)}" class="unit" placeholder="단위"></div></td>
-      <td><input class="r" data-k="price" value="${fmtP(r.price)}"></td>
+      <td><div class="qty"><input class="r" data-k="qty" value="${r.balAuto&&a.k==="pre"&&!+r.qty?"":fmtQ(r.qty)}" placeholder="${r.balAuto&&a.k==="pre"?"직접 입력":""}" title="${a.k==="pbal"?"남은 재고량":a.k==="pdec"?"이번 달 용역한 물량":"물량"}"><input data-k="unit" value="${escA(r.unit)}" class="unit" placeholder="단위"></div></td>
+      <td><input class="r" data-k="price" value="${r.balAuto&&a.k==="pre"&&!+r.price?"":fmtP(r.price)}"></td>
       <td><input class="r" data-k="amt" readonly tabindex="-1" value="${won(amt(r))}"></td>
       <td><input data-k="memo" value="${escA(r.memo)}"></td>
       <td class="act"><button class="edt" title="이 줄 고치기">수정</button><button class="del" title="이 줄 지우기" aria-label="이 줄 지우기">✕</button></td></tr>`).join("")
@@ -2320,9 +2361,9 @@ function calc(id,skip){setTimeout(drawPL,0);
   CATS3.forEach(c=>{const el=tbl.querySelector(`[data-sub="${c}"]`);if(el)el.textContent=won(rows.filter(r=>r.cat===c&&!r.adj).reduce((a,r)=>a+amt(r),0));});
   {const el=tbl.querySelector('[data-asub="bill"]');if(el)el.textContent=won(rows.filter(r=>!r.adj).reduce((a,r)=>a+amt(r),0));}
   if(id==="rev"){const s=k=>rows.filter(r=>r.adj===k).reduce((a,r)=>a+amt(r),0);
-    adjs().forEach(a=>{const el=tbl.querySelector(`[data-asub="${a.k}"]`);if(el)el.textContent=(s(a.k)?a.sg:"")+won(s(a.k));});
+    adjs().forEach(a=>{const el=tbl.querySelector(`[data-asub="${a.k}"]`);const dd=rows.some(r=>r.adj===a.k&&r.balAuto),v=s(a.k);if(el)el.textContent=dd?(v<0?"−":"")+won(Math.abs(v)):(v?a.sg:"")+won(v);});
     balDraw();pbList();invCount();
-    if($("rfBill")){$("rfBill").textContent=won(rows.filter(r=>!r.adj).reduce((a,r)=>a+amt(r),0));$("rfPre").textContent="−"+won(s("pre"));$("rfUn").textContent="+"+won(s("un"));$("rfNr").textContent=won(s("nr"));}}
+    if($("rfBill")){$("rfBill").textContent=won(rows.filter(r=>!r.adj).reduce((a,r)=>a+amt(r),0));$("rfPre").textContent="−"+won(rows.filter(r=>r.adj==="pre").reduce((a,r)=>a+(r.ded!=null?r.ded:amt(r)),0));$("rfUn").textContent="+"+won(s("un"));$("rfNr").textContent=won(s("nr"));}}
 }
 /* 수익·비용의 하역은 하역끼리, 운송은 운송끼리 같은 높이에서 시작·끝나도록 맞춰요 */
 function align(){
@@ -2377,7 +2418,7 @@ function clearMarks(){document.querySelectorAll(".drop-before,.drop-end").forEac
     const r=data[id][+tr.dataset.i];if(r.src==="addw"&&(k==="fixed"||k==="amt"))r.man=1;r[k]=(k==="qty"||k==="price"||k==="vol")?num(t.value):k==="fixed"?Math.floor(num(t.value)):t.value;
     if(r.adj==="pdec"){if(k==="price")r.pAuto=0;if(k==="name"&&pdecMatch(r)){const p=tr.querySelector('[data-k="price"]'),u=tr.querySelector('[data-k="unit"]'),c=tr.querySelector('[data-k="cat"]');if(p)p.value=fmtP(r.price);if(u)u.value=r.unit||"";if(c){c.value=r.cat;c.className="cat c-"+r.cat;}delete r.fixed;}}
     if(k==="cat")t.className="cat c-"+t.value;
-    if((k==="qty"||k==="price")&&!isEq(id,r))delete r.fixed;calc(id);});
+    if(k==="qty"&&r.adj==="pre"&&r.balAuto)r.qtyMan=1;if((k==="qty"||k==="price")&&!isEq(id,r)&&!(r.adj==="pre"&&r.balAuto))delete r.fixed;calc(id);}); // 자동 선청구 증가는 톤수만 바꿔도 금액은 그대로
   tb.addEventListener("change",e=>{const t=e.target,k=t.dataset.k,tr=t.closest("tr[data-i]");if(!tr)return;const r=data[id][+tr.dataset.i];
     if(k==="amt"&&!t.readOnly)t.value=won(amt(r));if(k==="qty")t.value=fmtQ(r.qty);if(k==="vol")t.value=fmtQ(r.vol);if(k==="fixed")t.value=won(r.fixed);if(k==="price")t.value=fmtP(r.price);});
   tb.addEventListener("click",e=>{
@@ -3511,11 +3552,8 @@ setInterval(()=>{if(document.body.classList.contains("pg-home"))drawTide();},600
 let smMgr=""; // 월별 실적 요약 : 담당자별 보기 ("" = 전체)
 function drawSummary(){
   const month=$("closeMon").value, all=closings.filter(x=>x.month===month).sort((a,b)=>a.ship.localeCompare(b.ship,"ko"));
-  const MG=new Map();all.forEach(x=>{const m=(x.mgr||"").trim()||"(담당자 없음)";const o=MG.get(m)||{n:0,rv:0,pr:0};o.n++;o.rv+=x.pl.all.rv;o.pr+=x.pl.all.pr;MG.set(m,o);});
-  if(smMgr&&!MG.has(smMgr))smMgr="";
-  const mb=$("smMgrBar");if(mb)mb.innerHTML=`<b>담당자별 보기</b><button type="button" data-mg=""${smMgr?"":' class="on"'}>전체 <em>${all.length}건</em></button>`+
-    [...MG.entries()].sort((a,b)=>a[0].localeCompare(b[0],"ko")).map(([m,o])=>`<button type="button" data-mg="${escA(m)}"${smMgr===m?' class="on"':""} title="매출 ${won(o.rv)}원 · 공헌이익 ${won(o.pr)}원">${escA(m)} <em>${o.n}건</em></button>`).join("");
-  const list=smMgr?all.filter(x=>((x.mgr||"").trim()||"(담당자 없음)")===smMgr):all;
+  fBar($("smMgrBar"),SMF,all,drawSummary);
+  const list=all.filter(x=>fHit(SMF,x));
   if(smSort.k){const v=x=>{const a=x.pl.all;return smSort.k==="rt"?(a.rv?a.pr/a.rv:-Infinity):a[smSort.k];};list.sort((a,b)=>(v(a)-v(b))*(smSort.d==="asc"?1:-1));}
   document.querySelectorAll("#pgSum th.srt").forEach(th=>{const on=th.dataset.s===smSort.k;th.classList.toggle("on",on);th.querySelector("i").textContent=on?(smSort.d==="asc"?"▲":"▼"):"↕";
     th.title=on?(smSort.d==="asc"?"오름차순 · 누르면 원래 순서":"내림차순 · 누르면 오름차순"):"누르면 내림차순";});
@@ -3577,7 +3615,7 @@ $("pgSum").addEventListener("click",e=>{if(!e.target.closest("tbody.smb"))return
   if(ev){const x=closings.find(r=>r.id===ev.dataset.edit);if(x)openClosing(x);return;}
   const d=e.target.closest("[data-del]");
   if(d){e.stopPropagation();const x=closings.find(r=>r.id===d.dataset.del);
-    askBox("정말 삭제하시겠습니까?",`${x?(x.ship||x.owner||x.cargo):""} 마감 기록이 월별 실적요약에서 사라져요. 지운 뒤에는 되돌릴 수 없어요.`,[["삭제","del"]],a=>{if(a){closings=closings.filter(r=>r.id!==d.dataset.del);persist();drawPerf();drawSummary();}});return;}
+    askBox("정말 삭제하시겠습니까?",`${x?(x.ship||x.owner||x.cargo):""} 마감 기록이 월별 실적요약에서 사라져요. 지운 뒤에는 되돌릴 수 없어요.`,[["삭제","del"]],a=>{if(a){const id=d.dataset.del;closings=closings.filter(r=>r.id!==id);persist();try{window.__gsDel&&window.__gsDel(id);}catch(_){}drawPerf();drawSummary();toast("삭제했어요","팀 시트에서도 바로 지워요");}});return;}
 });
 /* ---------- 월별 하역 비용 ----------
    노임표 · 장비마감 · 노임부대비용 · 운송하불 파일을 달마다 보관해요.
@@ -3667,7 +3705,7 @@ hcDb("readonly",st=>{const r=st.openCursor();r.onsuccess=()=>{const c=r.result;i
    비밀번호를 넣은 PC만 주고받아요 (비밀번호는 Apps Script 스크립트 속성 PASSWORD). */
 (function(){
   const GS_URL="https://script.google.com/macros/s/AKfycbzXlYVnTSVSL7sN7ayZhCf3jUtFPZyinSO_j-Wh219NJBK3Wohl7ZfqxlhpxuEK_jU9/exec";
-  const LS_PW="unloadClose.gsPw",LS_SEEN="unloadClose.gsSeen",LS_AT="unloadClose.gsAt",EVERY=15000;
+  const LS_PW="unloadClose.gsPw",LS_SEEN="unloadClose.gsSeen",LS_AT="unloadClose.gsAt",LS_DEL="unloadClose.gsDel",EVERY=15000; // gsDel : 이 PC에서 지운 마감 (시트에서 지워질 때까지 기억)
   const pw=()=>{try{return localStorage.getItem(LS_PW)||"";}catch(e){return "";}};
   const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")||d;}catch(e){return d;}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const AT=ld(LS_AT,{});AT.hc=AT.hc||{};AT.pb=AT.pb||{};AT.sch=AT.sch||{};          // 달별로 이 PC에서 마지막으로 바꾼(받은) 시각
@@ -3700,15 +3738,17 @@ hcDb("readonly",st=>{const r=st.openCursor();r.onsuccess=()=>{const c=r.result;i
       V=Object.assign({},r.vers||{});
       const W=[],touched={};let down=0,chClose=false,chHc=false,chPb=false;
       // 1) 월말 마감 (1건씩)
-      const R=C.close,S=ld(LS_SEEN,{}),L=new Map(closings.map(x=>[x.id,x]));
+      const R=C.close,S=ld(LS_SEEN,{}),L=new Map(closings.map(x=>[x.id,x])),L0=new Map(L);
       const put=x=>{R[x.id]=x;W.push({kind:"close",key:x.id,data:x.deleted?x:Object.assign({},x,{lines:linesOf(x)})});};
-      for(const id in S)if(!L.has(id)&&R[id]&&!R[id].deleted)put(tomb(id,R[id]));           // 내가 지운 마감
+      const D=ld(LS_DEL,{});
+      for(const id in D){L.delete(id);if(R[id]&&!R[id].deleted)put(tomb(id,R[id]));}           // 내가 지운 마감 (다시 살아나지 않게)
+      for(const id in S)if(!L.has(id)&&!D[id]&&R[id]&&!R[id].deleted)put(tomb(id,R[id]));
       for(const [id,x] of L){const q=R[id];
         if(!q){if(S[id]){L.delete(id);chClose=true;}else put(x);}
         else if(q.deleted){L.delete(id);chClose=true;down++;}
         else if(String(x.savedAt||"")>String(q.savedAt||""))put(x);
         else if(String(q.savedAt||"")>String(x.savedAt||"")){const y=Object.assign({},q);delete y.lines;L.set(id,y);chClose=true;down++;}}
-      for(const id in R){const q=R[id];if(q.deleted||L.has(id))continue;const y=Object.assign({},q);delete y.lines;L.set(id,y);chClose=true;down++;}
+      for(const id in R){const q=R[id];if(q.deleted||L.has(id)||D[id])continue;const y=Object.assign({},q);delete y.lines;L.set(id,y);chClose=true;down++;}
       const byKey=new Map();                                                                  // 같은 마감은 나중에 저장한 것만
       for(const x of [...L.values()].sort((a,c)=>String(c.savedAt||"").localeCompare(String(a.savedAt||"")))){
         if(x.key&&byKey.has(x.key)){L.delete(x.id);chClose=true;put(tomb(x.id,x));}else byKey.set(x.key,x.id);}
@@ -3734,7 +3774,13 @@ hcDb("readonly",st=>{const r=st.openCursor();r.onsuccess=()=>{const c=r.result;i
       if(W.length){const p=await (await fetch(GS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:pw(),put:W})})).json();
         if(!p.ok)throw new Error(p.err||"gs");W.forEach(w=>{(C[w.kind]||(C[w.kind]={}))[w.key]=w.data;touched[w.kind]=1;});Object.keys(touched).forEach(k=>V[k]="");}
       // 4) 화면 새로
-      if(chClose){closings=[...L.values()];try{localStorage.setItem(LS_CLOSE,JSON.stringify(closings));}catch(e){}try{drawPerf();}catch(e){}try{if(document.body.classList.contains("pg-sum")&&!document.body.classList.contains("pg-pb")&&!document.body.classList.contains("pg-hc"))drawSummary();}catch(e){}}
+      {const D2=ld(LS_DEL,{});Object.keys(D2).forEach(id=>{const q=(C.close||{})[id];if(!q||q.deleted)delete D2[id];});sv(LS_DEL,D2);}
+      if(chClose){const D3=ld(LS_DEL,{}),cur=new Map(closings.map(x=>[x.id,x]));
+        // 받는 동안 이 PC에서 지운 것은 빼고, 새로 저장한 것은 그대로 둬요
+        const M=new Map([...L].filter(([id])=>!D3[id]));cur.forEach((x,id)=>{if(D3[id])return;const y=M.get(id),was=L0.get(id);
+          if(!y&&was&&String(x.savedAt||"")===String(was.savedAt||""))return; // 팀에서 지운 마감은 빼요
+          if(!y||String(x.savedAt||"")>String(y.savedAt||""))M.set(id,x);});
+        closings=[...M.values()];try{localStorage.setItem(LS_CLOSE,JSON.stringify(closings));}catch(e){}try{drawPerf();}catch(e){}try{if(document.body.classList.contains("pg-sum")&&!document.body.classList.contains("pg-pb")&&!document.body.classList.contains("pg-hc"))drawSummary();}catch(e){}}
       if(chHc&&document.body.classList.contains("pg-hc"))try{drawHc();}catch(e){}
       if(chPb){pb0();if(document.body.classList.contains("pg-pb"))try{drawPb();}catch(e){}}
       const N={};closings.forEach(x=>N[x.id]=x.savedAt||"");sv(LS_SEEN,N);sv(LS_AT,AT);
@@ -3743,6 +3789,7 @@ hcDb("readonly",st=>{const r=st.openCursor();r.onsuccess=()=>{const c=r.result;i
       else if(down)toast("팀 자료를 새로 받았어요",`${down}건 바뀌었어요`);
     }catch(e){if(e&&e.message==="key"){lockGs();toast("비밀번호가 맞지 않아요","팀 자료를 주고받지 않아요 · 이 PC에만 저장돼요",true);}else state("err","구글 연결 안 됨");}
     finally{busy=false;if(again){again=false;setTimeout(sync,300);}}}
+  window.__gsDel=id=>{const D=ld(LS_DEL,{});D[id]=new Date().toISOString();sv(LS_DEL,D);if(on)setTimeout(()=>sync(),50);};
   function run(){on=true;clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)sync();},EVERY);state("","구글 연결 중");sync(true);}
   function lockGs(){on=false;clearInterval(timer);V={};C={close:{},hc:{},pb:{}};try{localStorage.removeItem(LS_PW);}catch(e){}state("lock","🔒 동기화 잠김");}
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&on)sync();});
@@ -3930,7 +3977,7 @@ function schTot(d){const T={qty:0,amt:0,n:0,by:{}};SCH_ST.forEach(([s])=>T.by[s]
   d.rows.forEach(r=>{if(!T.by[r.st])return;const a=sAmtOf(r);T.by[r.st].n++;T.by[r.st].qty+=+r.qty||0;T.by[r.st].amt+=a;T.n++;T.qty+=+r.qty||0;T.amt+=a;});
   T.etc=(d.etc||[]).reduce((a,e)=>a+(+e.amt||0),0);T.all=T.amt+T.etc;
   T.next=d.rows.filter(r=>r.st==="이후").reduce((a,r)=>a+sAmtOf(r),0);return T;}
-const schHit=r=>!schQ||[r.ship,r.cargo,r.owner,r.mgr,r.kind,r.note].join(" ").toLowerCase().includes(schQ);
+let schHit=r=>!schQ||[r.ship,r.cargo,r.owner,r.mgr,r.kind,r.note].join(" ").toLowerCase().includes(schQ);
 function dcell(r,f){const v=r[f]||"";return `<label class="sdt${v?"":" em"}" title="눌러서 날짜 고르기"><span>${dshow(v)||"—"}</span><input type="date" data-f="${f}" value="${escA(v)}" tabindex="-1"></label>`;}
 const tin=(r,f,ph,cls)=>`<textarea rows="1" class="tx ${cls||""}" data-f="${f}" placeholder="${ph||""}" spellcheck="false">${escA(r[f]||"")}</textarea>`;
 const nin=(r,f)=>`<input class="n${r[f+"F"]?" fx":""}" data-f="${f}" data-n value="${nfmt(r[f])}"${r[f+"F"]?` title="${escA(r[f+"F"])}"`:""} spellcheck="false">`;
@@ -4292,12 +4339,163 @@ function RK(k,i){return rkList(k)[i];}
 window.__drawTbl=id=>draw(id);
 
 /* 수익 : 거래명세서마다 합계를 따로 보여 줘요 (2장이면 2개) */
-function invSumDraw(){const box=$("invSums");if(!box)return;const M=new Map();
+function invSumDraw(){const tb=$("revTbl");if(!tb)return;tb.querySelectorAll("tr.invsr").forEach(t=>t.remove());const M=new Map();
   data.rev.forEach(r=>{if(r.invNo==null||r.invSum==null)return;const k=r.invNo+"|"+r.invSum+"|"+(r.invFile||"");let o=M.get(k);if(!o){o={no:r.invNo,own:r.own||"",a:0};M.set(k,o);}o.a+=sAmt(r);});
-  box.innerHTML=M.size?[...M.values()].map((o,i)=>`<span class="is" title="${escA(o.no)}"><em>명세서 ${i+1}</em>${escA(o.own||o.no||"")}<b>${won(o.a)}원</b></span>`).join(""):"";}
-{const d0=draw;draw=function(id){const r=d0.apply(this,arguments);if(id==="rev")try{invSumDraw();}catch(e){}return r;};}
+  if(!M.size)return;
+  // 거래명세서 줄 바로 아래(마지막 명세서 줄 다음)에 명세서마다 합계를 보여 줘요
+  const trs=[...tb.querySelectorAll("tbody tr[data-i]")].filter(t=>{const r=data.rev[+t.dataset.i];return r&&r.invNo!=null&&!r.adj;});
+  const last=trs[trs.length-1];if(!last)return;
+  const n=last.children.length||8;
+  last.insertAdjacentHTML("afterend",`<tr class="invsr"><td colspan="${n}"><div class="invs">${[...M.values()].map((o,i)=>`<span class="is" title="${escA(o.no)}"><em>명세서 ${i+1}</em>${escA(o.own||o.no||"")}<b>${won(o.a)}원</b></span>`).join("")}</div></td></tr>`);
+  try{align();}catch(e){}}
+{const d0=draw;let inSync=false;draw=function(id){
+  // 마감 후 선청구 잔액을 직접 넣어 둔 마감은 수익을 그릴 때마다 선청구 증가를 맞춰요 (저장한 마감을 다시 열어도)
+  if(id==="rev"&&!inSync&&typeof afterMode==="function"&&(afterMode()||hasBal()||data.rev.some(r=>r.balAuto))){inSync=true;try{syncPdec();}catch(e){}inSync=false;}
+  const r=d0.apply(this,arguments);if(id==="rev")try{invSumDraw();}catch(e){}return r;};}
 
-$("smMgrBar").addEventListener("click",e=>{const b=e.target.closest("button[data-mg]");if(!b)return;smMgr=b.dataset.mg;drawSummary();});
+
+/* ---------- 필터 : 입항 스케쥴 · 월별 실적 요약을 모선명 · 화주명 · 화물명 · 담당자로 걸러 봐요 ---------- */
+const FK=[["ship","모선명"],["owner","화주명"],["cargo","화물명"],["mgr","담당자"]];
+const fSplit=v=>String(v||"").split(/[,\n]/).map(x=>x.replace(/\s*외\s*(\d+\s*건)?\s*$/,"").trim()).filter(Boolean);
+const fOn=F=>FK.some(([k])=>F[k]);
+const fHit=(F,o)=>FK.every(([k])=>!F[k]||fSplit(o[k]).some(v=>nk(v)===nk(F[k])));
+function fOpts(list){const O={};FK.forEach(([k])=>{const M=new Map();list.forEach(o=>fSplit(o[k]).forEach(v=>{if(!M.has(nk(v)))M.set(nk(v),v);}));O[k]=[...M.values()].sort((a,b)=>a.localeCompare(b,"ko"));});return O;}
+function fBar(box,F,list,onCh){if(!box)return;const O=fOpts(list);FK.forEach(([k])=>{if(F[k]&&!O[k].some(v=>nk(v)===nk(F[k])))O[k].unshift(F[k]);});
+  box.innerHTML=`<b>필터</b>`+FK.map(([k,n])=>`<select data-fk="${k}" class="${F[k]?"on":""}" aria-label="${n}"><option value="">${n} 전체</option>${O[k].map(v=>`<option value="${escA(v)}"${F[k]&&nk(v)===nk(F[k])?" selected":""}>${escA(v)}</option>`).join("")}</select>`).join("")
+    +`<button type="button" class="frs" data-freset${fOn(F)?"":" hidden"}>필터 지우기</button><span class="fpr">${FK.filter(([k])=>F[k]).map(([k,n])=>`${n}: ${escA(F[k])}`).join(" · ")}</span>`;
+  box.onchange=e=>{const sel=e.target.closest("[data-fk]");if(!sel)return;F[sel.dataset.fk]=sel.value;onCh();};
+  box.onclick=e=>{if(e.target.closest("[data-freset]")){FK.forEach(([k])=>F[k]="");onCh();}};}
+/* 입항 스케쥴 */
+const SF={ship:"",owner:"",cargo:"",mgr:""};
+{const h0=schHit;schHit=r=>h0(r)&&fHit(SF,r);}
+{const d0=drawSch;drawSch=function(){const r=d0.apply(this,arguments);try{const d=schD(schM());fBar($("scFbar"),SF,d.rows.filter(x=>x.st!=="이후"),drawSch);}catch(e){}return r;};}
+{const f0=schFoot;schFoot=function(T){if(fOn(SF)){const d=schD(schM());T=Object.assign({},T,schTot({rows:d.rows.filter(schHit),etc:(d.etc||[]).filter(e=>!SF.mgr||fSplit(e.mgr).some(v=>nk(v)===nk(SF.mgr)))}));}
+  f0(T);if(fOn(SF)){const c=$("scShipSum").firstElementChild;if(c)c.innerHTML+=` <small class="fnote">(필터 적용)</small>`;}};}
+/* 월별 실적 요약 */
+const SMF={ship:"",owner:"",cargo:"",mgr:""};
+
+/* ---------- 마감 후 선청구 잔액을 직접(엑셀로) 넣으면 → 선청구 증가 = 전월 선청구 잔액 − 마감 후 선청구 잔액 ---------- */
+const afterMode=()=>(hasBal()||MODE==="ship")&&data.rev.some(r=>r.adj==="bpre");
+const bk=r=>String(r.name||"").replace(/^.*? · /,"").replace(/\s+/g,"").toUpperCase(); // 화물명(항목)으로 맞추고, 모선명이 있으면 모선까지 맞춰요 (구분은 전월 잔액 쪽을 따라요)
+/* 본선 : 마감 후 선청구 잔액을 넣으면 → 선청구 증가 = 마감 후 선청구 잔액 (거래명세서 수익 줄과 화물명 · 모선으로 짝지어 구분 · 화주 · 단가를 따라요) */
+function syncPre(){const after=data.rev.filter(r=>r.adj==="bpre"&&(amt(r)||(!EDIT.has(r)&&String(r.name||"").trim())));
+  if(!after.length){const n=data.rev.length;data.rev=data.rev.filter(r=>!(r.adj==="pre"&&r.balAuto));return data.rev.length!==n;}
+  // 짝 찾기 : 하역은 하역끼리 · 운송은 운송끼리 — 거래명세서 수익 줄 중 단가가 같은 줄(그다음 화주 · 항목)로 구분을 정해요
+  const bill=data.rev.filter(r=>!r.adj),eqP=(a,b)=>+a&&Math.abs(+a-+b)<0.005;
+  const find=r=>{let best=null,bs=0;bill.forEach(b=>{let sc=0;if(eqP(r.price,b.price))sc+=4;if(r.own&&b.own&&(nk(b.own).includes(nk(r.own))||nk(r.own).includes(nk(b.own))))sc+=1;
+      if(r.name&&b.name&&nk(b.name)===nk(r.name))sc+=2;if(r.cat&&b.cat===r.cat)sc+=0.5;if(sc>bs){bs=sc;best=b;}});return bs>=2?best:null;};
+  // 선청구 증가 = 위 청구 합계(구분별 : 하역비 합계 · 운송비 합계 …) − 마감 후 선청구 잔액(같은 구분)
+  //   중량 = 그 구분의 대표 줄(금액이 가장 큰 청구 줄) 중량 − 마감 후 잔액 중량
+  const G=new Map();
+  after.forEach(r=>{const b=find(r);if(b&&b.cat&&r.cat!==b.cat)r.cat=b.cat;const c=r.cat||"하역";let g=G.get(c);if(!g){g={q:0,a:0,ships:[],cargo:[]};G.set(c,g);}
+    g.q+=+r.qty||0;g.a+=amt(r);if(r.ship&&!g.ships.includes(r.ship))g.ships.push(r.ship);if(r.name&&!g.cargo.includes(r.name))g.cargo.push(r.name);});
+  const oldQ={};data.rev.forEach(r=>{if(r.adj==="pre"&&r.balAuto&&r.qtyMan&&+r.qty)oldQ[r.cat]=+r.qty;}); // 직접 넣은 톤수만 남기고, 예전에 자동으로 들어간 톤수는 비워요 // 톤수는 직접 넣은 값을 그대로 둬요
+  const neu=[...G.entries()].map(([c,g])=>{const B=bill.filter(b=>(b.cat||"하역")===c),tot=B.reduce((x,b)=>x+amt(b),0),main=B.slice().sort((x,y)=>amt(y)-amt(x))[0]||{};
+      return {cat:c,adj:"pre",ship:g.ships[0]||main.ship||"",own:main.own||"",name:c+"비",unit:main.unit||"톤",price:0,
+        qty:oldQ[c]||0,qtyMan:oldQ[c]?1:0,fixed:Math.round(g.a-tot),ded:Math.round(g.a),memo:g.cargo.join(", "),balAuto:1};})
+    .filter(r=>r.fixed||r.qty).sort((a,b)=>["하역","운송","보관","기타"].indexOf(a.cat)-["하역","운송","보관","기타"].indexOf(b.cat));
+  const at=data.rev.findIndex(r=>r.adj==="pre"),rest=data.rev.filter(r=>r.adj!=="pre");
+  const pos=at<0?rest.length:data.rev.slice(0,at).filter(r=>r.adj!=="pre").length;
+  data.rev=rest.slice(0,pos).concat(neu,rest.slice(pos));return true;}
+function syncPdec(){if(MODE==="ship")return syncPre();if(!hasBal())return false;
+  const after=data.rev.filter(r=>r.adj==="bpre"&&(amt(r)||(!EDIT.has(r)&&String(r.name||"").trim()))); // 금액을 넣은 줄(또는 화물명을 쓰고 「완료」를 누른 줄)만 써요 — 입력하는 도중에는 선청구 증가가 뜨지 않아요
+  if(!after.length){const n=data.rev.length;data.rev=data.rev.filter(r=>!(r.adj==="pdec"&&(r.balAuto||(r.fixed!=null&&!+r.qty&&!+r.price&&!EDIT.has(r)))));return data.rev.length!==n;} // 마감 후 잔액이 없으면 선청구 증가도 비워요 (예전에 자동으로 들어간 금액 줄 포함)
+  // 선청구 증가 = 전월 선청구 잔액 − 마감 후 선청구 잔액 : 모선 · 구분(하역 · 운송 …) · 화물명이 같은 줄끼리
+  const sb=v=>nk(shipBase(String(v||""))),G=new Map();
+  const mk=(sh,cat,r)=>{const k=sh+"|"+cat+"|"+bk(r);let g=G.get(k);if(!g){g={k,sh,cat,name:String(r.name||"").replace(/^.*? · /,"").trim(),ship:r.ship||"",own:"",unit:"",price:0,pq:0,aq:0,pa:0,aa:0,hq:false};G.set(k,g);}return g;};
+  data.rev.filter(r=>r.adj==="pbal").forEach(r=>{const g=mk(sb(r.ship),r.cat||"하역",r),q=+r.qty||0;g.pq+=q;g.pa+=amt(r);if(q)g.hq=true;if(!g.own&&r.own)g.own=r.own;if(!g.price&&+r.price)g.price=+r.price;if(!g.unit&&r.unit)g.unit=r.unit;});
+  const P=[...G.values()];
+  after.forEach(r=>{const sh=sb(r.ship),n=bk(r),q=+r.qty||0,a=amt(r);
+    // 구분(하역 · 운송 …)과 모선으로 맞춰요. 항목 이름은 같은 구분 안에서 고를 때만 참고하고, 이름이 달라도 숫자는 그대로 맞춰요
+    const cat=r.catAuto?null:(r.cat||"하역");
+    let C=P.filter(g=>(!sh||g.sh===sh)&&(!cat||g.cat===cat));
+    if(n){const Cn=C.filter(g=>g.k.endsWith("|"+n));if(Cn.length)C=Cn;}
+    if(!C.length){const g=mk(sh,r.cat||"하역",r);g.aq+=q;g.aa+=a;g.hit=1;if(q)g.hq=true;if(!g.ship)g.ship=r.ship||"";return;}
+    if(C.length===1){const g=C[0];g.aq+=q;g.aa+=a;g.hit=1;if(q)g.hq=true;if(r.cat!==g.cat&&r.catAuto)r.cat=g.cat;return;}
+    // 같은 화물명이 하역 · 운송에 다 있으면 전월 잔액 비율로 나눠서 빼요
+    const T=C.reduce((x,g)=>x+g.pa,0)||C.length;C.forEach(g=>{const w=(T===C.length?1:g.pa)/T;g.aq+=q*w;g.aa+=a*w;g.hit=1;if(q)g.hq=true;});});
+  const neu=[...G.values()].filter(g=>g.hit).map(g=>({cat:g.cat,adj:"pdec",ship:g.ship,own:g.own,name:g.name,unit:g.unit||"톤",price:g.price,
+      qty:g.hq?Math.round((g.aq-g.pq)*1000)/1000:0,fixed:Math.round(g.aa-g.pa),memo:"",balAuto:1,pAuto:0}))   // 마감 후 잔액을 넣은 화물만 · 선청구 증가 = 마감 후 − 전월 (줄면 −)
+    .filter(r=>r.fixed||r.qty).sort((a,b)=>String(a.ship).localeCompare(String(b.ship))||["하역","운송","보관","기타"].indexOf(a.cat)-["하역","운송","보관","기타"].indexOf(b.cat));
+  const at=data.rev.findIndex(r=>r.adj==="pdec"),rest=data.rev.filter(r=>r.adj!=="pdec");
+  const pos=at<0?rest.length:data.rev.slice(0,at).filter(r=>r.adj!=="pdec").length;
+  data.rev=rest.slice(0,pos).concat(neu,rest.slice(pos));return true;}
+function syncAndDraw(){if(syncPdec()){draw("rev");try{balDraw();}catch(e){}}}
+document.addEventListener("change",e=>{const t=e.target;if(!t.closest)return;
+  if((t.closest('#revTbl tbody[data-adj="pbal"]')||t.closest("#balPre")||(MODE==="ship"&&t.closest('#revTbl tbody[data-adj="bill"]')))&&afterMode())setTimeout(syncAndDraw,0);},true);
+document.addEventListener("click",e=>{const d=e.target.closest&&e.target.closest(".del");if(!d)return;
+  if(d.closest("#balPre")||d.closest('#revTbl tbody[data-adj="pbal"]'))setTimeout(()=>{if(hasBal()||MODE==="ship")syncAndDraw();},400);},true);
+/* 엑셀로 입력하기 : 관리하시는 엑셀에서 복사(Ctrl+C)한 것을 그대로 붙여넣기(Ctrl+V) */
+(function(){
+  const C=[["ship","모선명"],["name","화물명"],["own","화주명"],["qty","물동량(톤)",1],["price","단가",1],["amt","합계",1],["memo","비고"]];
+  const LET="ABCDEFG";
+  const m=document.createElement("div");m.className="modal-bg";m.id="mAfterXl";
+  m.innerHTML=`<div class="modal axm" role="dialog" aria-modal="true" aria-labelledby="axT">
+    <div class="mh"><h2 id="axT"><span class="axlogo" aria-hidden="true">X</span>마감 후 선청구 잔액 · Excel로 입력하기</h2><button id="axX">✕ 닫기</button></div>
+    <div class="axb"><span>엑셀에서 <b>모선명 ~ 비고</b> 칸을 복사(Ctrl+C)해서, 아래 표 첫 칸을 누르고 붙여넣기(Ctrl+V) 하세요. 물동량은 톤이고, 합계가 비어 있으면 물동량 × 단가로 계산해요.</span>
+      <button type="button" class="btn" id="axUndo" title="되돌리기 (Ctrl+Z)">↶ 되돌리기</button><button type="button" class="btn" id="axRedo" title="다시 하기 (Ctrl+Y)">↷ 다시 하기</button>
+      <button type="button" class="btn" id="axCopy">표 복사</button><button type="button" class="btn" id="axAdd">줄 추가</button><button type="button" class="btn gray" id="axClr">모두 지우기</button></div>
+    <div class="axw"><table class="axt"><colgroup><col style="width:46px"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:120px"><col style="width:100px"><col style="width:124px"><col><col style="width:32px"></colgroup>
+      <thead><tr class="axl"><th></th>${C.map((c,j)=>`<th>${LET[j]}</th>`).join("")}<th></th></tr><tr class="axh"><th>#</th>${C.map(c=>`<th>${c[1]}</th>`).join("")}<th></th></tr></thead><tbody id="axBody"></tbody></table></div>
+    <div class="pmf"><span id="axSum"></span><span><button class="btn" id="axCancel">취소</button><button class="btn fill" id="axOk">적용하기</button></span></div></div>`;
+  document.body.appendChild(m);
+  let R=[],U=[],RD=[];
+  const blank=()=>({cat:"",ship:"",name:"",own:"",qty:0,unit:"",price:0,amt:"",memo:""});
+  const numP=t=>{const v=parseFloat(String(t==null?"":t).replace(/[^\d.\-]/g,""));return isFinite(v)?v:0;};
+  const catOf=v=>{v=String(v||"").trim();return CATS3.find(c=>v.includes(c))||(v||"하역");};
+  const rowAmt=r=>r.amt!==""&&r.amt!=null?+r.amt:Math.floor((+r.qty||0)*(+r.price||0));
+  const val=(r,k)=>k==="qty"?(r.qty?fmtQ(r.qty):""):k==="price"?(r.price?fmtP(r.price):""):k==="amt"?(r.amt!==""&&r.amt!=null?won(r.amt):""):(r[k]||"");
+  const has=r=>["ship","name","own","memo"].some(k=>String(r[k]||"").trim())||r.qty||r.price||(r.amt!==""&&r.amt!=null);
+  const used=()=>R.filter(has);
+  const snap=()=>JSON.stringify(R);
+  function push(){U.push(snap());if(U.length>100)U.shift();RD=[];btns();}
+  function btns(){$("axUndo").disabled=!U.length;$("axRedo").disabled=!RD.length;}
+  function undo(){if(!U.length)return;RD.push(snap());R=JSON.parse(U.pop());draw();toast("되돌렸어요","");}
+  function redo(){if(!RD.length)return;U.push(snap());R=JSON.parse(RD.pop());draw();}
+  function draw(){while(R.length<100)R.push(blank());while(has(R[R.length-1])&&R.length<500)R.push(blank());
+    $("axBody").innerHTML=R.map((r,i)=>`<tr data-r="${i}"><td class="n">${i+1}</td>${C.map(([k,,n],j)=>`<td><input data-c="${j}" class="${n?"r":""}" value="${escA(val(r,k))}"${k==="amt"&&(r.amt===""||r.amt==null)&&(r.qty||r.price)?` placeholder="${won(rowAmt(r))}"`:""} spellcheck="false" autocomplete="off"></td>`).join("")}<td class="dx"><button type="button" class="sx" data-del title="이 줄 지우기" aria-label="이 줄 지우기">✕</button></td></tr>`).join("");sum();btns();}
+  function sum(){const L=used();$("axSum").innerHTML=`넣을 줄 <b>${L.length}줄</b> · 합계 <b>${won(L.reduce((a,r)=>a+rowAmt(r),0))}원</b>`;}
+  function setCell(i,j,t){const r=R[i],k=C[j][0];if(!r)return;if(["qty","price"].includes(k))r[k]=numP(t);else if(k==="amt")r.amt=String(t).trim()===""?"":numP(t);else r[k]=String(t).trim();}
+  const B=$("axBody");
+  B.addEventListener("paste",e=>{const inp=e.target.closest("input[data-c]");if(!inp)return;const txt=(e.clipboardData||window.clipboardData).getData("text");
+    if(!/[\t\n]/.test(txt))return; // 한 칸만 붙여넣을 땐 그냥 둬요
+    e.preventDefault();push();const i0=+inp.closest("tr").dataset.r,j0=+inp.dataset.c;
+    const lines=txt.replace(/\r/g,"").replace(/\n+$/,"").split("\n");
+    lines.forEach((ln,di)=>{while(R.length<=i0+di)R.push(blank());ln.split("\t").forEach((cell,dj)=>{if(j0+dj<C.length)setCell(i0+di,j0+dj,cell);});});
+    draw();toast("붙여넣었어요",`${lines.length}줄`);});
+  let pre=null;
+  B.addEventListener("focusin",e=>{if(e.target.matches("input[data-c]"))pre=snap();});
+  B.addEventListener("input",e=>{const inp=e.target.closest("input[data-c]");if(!inp)return;setCell(+inp.closest("tr").dataset.r,+inp.dataset.c,inp.value);sum();});
+  B.addEventListener("change",e=>{const inp=e.target.closest("input[data-c]");if(!inp)return;const i=+inp.closest("tr").dataset.r,k=C[+inp.dataset.c][0];inp.value=val(R[i],k);
+    if(pre&&pre!==snap()){U.push(pre);if(U.length>100)U.shift();RD=[];btns();}pre=snap();
+    const tr=inp.closest("tr"),a=tr.querySelector('[data-c="5"]');if(a&&!a.value)a.placeholder=(R[i].qty||R[i].price)?won(rowAmt(R[i])):"";});
+  B.addEventListener("keydown",e=>{const inp=e.target.closest("input[data-c]");if(!inp)return;const i=+inp.closest("tr").dataset.r,j=+inp.dataset.c;
+    const go=(a,b)=>{const t=B.querySelector(`tr[data-r="${a}"] input[data-c="${b}"]`);if(t){e.preventDefault();t.focus();t.select();}};
+    if(e.key==="Enter"||e.key==="ArrowDown")go(i+1,j);else if(e.key==="ArrowUp")go(i-1,j);
+    else if(e.key==="Delete"&&inp.selectionStart===0&&inp.selectionEnd===inp.value.length&&inp.value){e.preventDefault();push();inp.value="";setCell(i,j,"");pre=snap();sum();}});
+  B.addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;push();R.splice(+d.closest("tr").dataset.r,1);draw();});
+  document.addEventListener("keydown",e=>{if(!m.classList.contains("on"))return;const k=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&k==="z"&&!e.shiftKey){e.preventDefault();if(document.activeElement&&document.activeElement.matches("input[data-c]"))document.activeElement.dispatchEvent(new Event("change",{bubbles:true}));undo();}
+    else if((e.ctrlKey||e.metaKey)&&(k==="y"||(k==="z"&&e.shiftKey))){e.preventDefault();redo();}
+    else if(e.key==="Escape")close();});
+  $("axUndo").onclick=undo;$("axRedo").onclick=redo;
+  $("axAdd").onclick=()=>{push();R.push(blank());draw();};
+  $("axClr").onclick=()=>{if(!used().length)return;push();R=[];draw();toast("모두 지웠어요","「↶ 되돌리기」를 누르면 다시 살아나요");};
+  $("axCopy").onclick=async()=>{const t=[C.map(c=>c[1]).join("\t")].concat(used().map(r=>[r.ship,r.name,r.own,r.qty||"",r.price||"",rowAmt(r),r.memo].join("\t"))).join("\n");
+    try{await navigator.clipboard.writeText(t);toast("표를 복사했어요","엑셀에 붙여넣기(Ctrl+V) 하면 돼요");}catch(e){toast("복사하지 못했어요","표를 드래그해서 Ctrl+C 해 주세요");}};
+  const close=()=>m.classList.remove("on");
+  $("axX").onclick=close;$("axCancel").onclick=close;
+  $("axOk").onclick=()=>{const L=used();
+    const PB=data.rev.filter(x=>x.adj==="pbal"),cOf=r=>{const n=bk(r),sh=nk(shipBase(String(r.ship||"")));const p=PB.find(x=>bk(x)===n&&(!sh||nk(shipBase(String(x.ship||"")))===sh))||PB.find(x=>bk(x)===n);return p?p.cat:(simple()?MODE_NM[MODE]:"하역");};
+    const rows=L.map(r=>{const o={cat:r.cat?catOf(r.cat):cOf(r),catAuto:r.cat?0:1,adj:"bpre",ship:String(r.ship||"").trim(),own:String(r.own||"").trim(),name:String(r.name||"").trim(),qty:+r.qty||0,unit:"톤",price:+r.price||0,memo:String(r.memo||"").trim()};
+      if(r.amt!==""&&r.amt!=null)o.fixed=Math.round(+r.amt);return o;});
+    const rest=data.rev.filter(r=>r.adj!=="bpre");data.rev=rest.concat(rows);
+    syncPdec();window.__drawTbl("rev");try{balDraw();}catch(e){}close();
+    toast("마감 후 선청구 잔액을 넣었어요",rows.length?`${rows.length}줄 · ${MODE==="ship"?"선청구 증가에 그대로 연결했어요 (거래명세서 수익에서 빠져요)":"선청구 증가는 (전월 잔액 − 마감 후 잔액)으로 자동 계산했어요"}`:"줄을 모두 지워서 직접 입력을 껐어요");};
+  window.__openAfterXl=()=>{R=data.rev.filter(r=>r.adj==="bpre").map(r=>({cat:r.cat||"",ship:r.ship||"",name:r.name||"",own:r.own||"",qty:+r.qty||0,unit:r.unit||"",price:+r.price||0,amt:r.fixed!=null?r.fixed:"",memo:r.memo||""}));
+    U=[];RD=[];draw();m.classList.add("on");setTimeout(()=>{const f=B.querySelector('input[data-c="0"]');if(f)f.focus();},50);};
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-balxl]");if(b){e.preventDefault();e.stopPropagation();window.__openAfterXl();}},true);
+})();
 
 showPage("home");
 $("closeMon").addEventListener("change",()=>{drawPerf();hcApply($("closeMon").value);if(document.body.classList.contains("pg-sch"))drawSch();else if(document.body.classList.contains("pg-hc"))drawHc();else if(document.body.classList.contains("pg-pb"))drawPb();else if(document.body.classList.contains("pg-sum"))drawSummary();});
