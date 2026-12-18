@@ -1315,6 +1315,14 @@ body.cap .closehd .mnav{visibility:hidden}
 .own2>input[data-k="name"]{flex:1 1 auto;min-width:0}
 #revTbl .own2 input.own{color:var(--mute)}
 #revTbl{table-layout:fixed}
+.smh2{border:0;background:none;color:var(--mute);padding:3px 4px;border-radius:6px;cursor:pointer;vertical-align:middle;line-height:0}.smh2:hover{color:var(--ink);background:var(--panel)}
+.hsm{width:min(720px,94vw)!important;max-width:none!important}
+.hst2{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 4px}.hst2 th{font-size:12px;color:var(--mute);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.hst2 td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}.hst2 .r{text-align:right;font-variant-numeric:tabular-nums}.hst2 .up{color:#12a150}.hst2 .dn{color:#d92d20}.hst2 tr:first-child td{font-weight:600}
+.hsw{max-height:55vh;overflow:auto}
+.bkm{width:min(460px,92vw)!important}.bkm p{line-height:1.6}.bkm .bkb{display:flex;gap:8px;margin:14px 0 4px}.bkm .bkb .btn{flex:1;justify-content:center;padding:12px 10px;font-size:14px}.bkm .bkt{font-size:12.5px;color:var(--mute)}
+@media print{.smh2{display:none}}
+
 #revTbl td:has(>input[data-k="memo"]){padding:0!important;border-left:0;border-right:0}#revTbl input[data-k="memo"]{display:none}
 .invs .is .ivdel{border:0;background:none;color:var(--mute);font-size:12px;line-height:1;padding:2px 2px 2px 4px;margin-left:-2px;cursor:pointer;border-radius:4px}.invs .is .ivdel:hover{color:#d92d20;background:#fee4e2}
 @media print{.invs .is .ivdel{display:none}}
@@ -1810,6 +1818,7 @@ body.cap .shiph .shpk i{display:none}
     <button type="button" data-pg="sum" class="sumbtn" style="--dc:#43a9a0"><i></i><span>월별 실적 요약</span></button>
     <button type="button" data-pg="pb" class="sumbtn" style="--dc:#43a9a0"><i></i><span>선ㆍ미청구</span></button>
     <button type="button" data-pg="hc" class="sumbtn" style="--dc:#43a9a0"><i></i><span>월별 하역 비용</span></button>
+    <button type="button" id="bkBtn" class="sumbtn" style="--dc:#8a94a6"><i></i><span>데이터 백업</span></button><input type="file" id="bkFile" accept=".json,application/json" hidden>
     <div class="dkh inv-h" id="invH" hidden><b>거래명세서</b></div>
     <div class="invbox" id="invBox" hidden>
       <button type="button" class="invbtn" id="invBtn" hidden>📂 거래명세서 넣기</button><input type="file" id="invFile" accept=".pdf,application/pdf" multiple hidden>
@@ -1934,13 +1943,13 @@ body.cap .shiph .shpk i{display:none}
       <div class="fbar" id="smMgrBar"></div>
       <div class="kpi" id="smKpi"></div>
       <div class="smbox" style="--dc:#1d6f9f"><div class="smh"><b><i></i>본선</b><span id="smNote"></span></div>
-        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:112px">기타</th></tr></thead><tbody id="smBody" class="smb"></tbody><tfoot id="smFoot"></tfoot></table></div>
+        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:140px">기타</th></tr></thead><tbody id="smBody" class="smb"></tbody><tfoot id="smFoot"></tfoot></table></div>
       <div class="smbox" style="--dc:#0f9b7a"><div class="smh"><b><i></i>출고</b><span id="smNoteOut"></span></div>
-        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:112px">기타</th></tr></thead><tbody id="smBodyOut" class="smb"></tbody><tfoot id="smFootOut"></tfoot></table></div>
+        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:140px">기타</th></tr></thead><tbody id="smBodyOut" class="smb"></tbody><tfoot id="smFootOut"></tfoot></table></div>
       <div class="smbox" style="--dc:#b7791f"><div class="smh"><b><i></i>보관</b><span id="smNoteSto"></span></div>
-        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:112px">기타</th></tr></thead><tbody id="smBodySto" class="smb"></tbody><tfoot id="smFootSto"></tfoot></table></div>
+        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:140px">기타</th></tr></thead><tbody id="smBodySto" class="smb"></tbody><tfoot id="smFootSto"></tfoot></table></div>
       <div class="smbox" style="--dc:#8a5cc7"><div class="smh"><b><i></i>기타</b><span id="smNoteEtc"></span></div>
-        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:112px">기타</th></tr></thead><tbody id="smBodyEtc" class="smb"></tbody><tfoot id="smFootEtc"></tfoot></table></div>
+        <table class="smt"><thead><tr><th>모선명</th><th>화물명</th><th>화주명</th><th>담당자</th><th class="r srt" data-s="rv">매출액<i></i></th><th class="r srt" data-s="co">하불액<i></i></th><th class="r srt" data-s="pr">공헌이익<i></i></th><th class="r srt" data-s="rt">공헌이익률<i></i></th><th class="c" style="width:140px">기타</th></tr></thead><tbody id="smBodyEtc" class="smb"></tbody><tfoot id="smFootEtc"></tfoot></table></div>
     </section>
   </div>
 </main>
@@ -3309,6 +3318,9 @@ function saveNow(c){
   // 「새로 마감하기」로 시작한 것만 새로 쌓고, 그래도 같은 달 · 같은 본선이면 덮어써요
   let i=loadedId?closings.findIndex(x=>x.id===loadedId):-1;
   if(i<0)i=closings.findIndex(x=>x.key===key);
+  {const pv=i>=0?closings[i]:null,a=rec.pl.all;   // 수정 기록 (최근 30번)
+    const h0=pv?(Array.isArray(pv.hist)?pv.hist:[{at:pv.savedAt,by:pv.by||pv.mgr||"",act:"저장",rv:pv.pl&&pv.pl.all.rv,co:pv.pl&&pv.pl.all.co}]):[];
+    rec.hist=h0.concat([{at:rec.savedAt,by:meNm()||rec.by||"",act:pv?"수정":"처음 저장",rv:a.rv,co:a.co}]).slice(-30);}
   if(i>=0){rec.id=closings[i].id;closings[i]=rec;
     const dup=closings.filter((x,j)=>j!==i&&x.key===key).map(x=>x.id);   // 같은 마감이 두 번 들어가 있던 것은 하나로
     if(dup.length){closings=closings.filter(x=>!dup.includes(x.id));dup.forEach(id=>{try{window.__gsDel&&window.__gsDel(id);}catch(_){}});}}
@@ -3573,7 +3585,7 @@ function drawSummary(){
     $(nid).textContent=L.length?`${L.length}건`:"";
     $(bid).innerHTML=L.length?L.map(x=>{const a=x.pl.all;return `<tr data-id="${x.id}" class="smr${smOpen.has(x.id)?" open":""}"><td title="${escA(x.ship||"")}"><b><span class="tg" aria-hidden="true">›</span>${escA(x.ship||"-")}</b>${/^출고\(/.test(x.type||"")?'<small class="feedtg">다수화주</small>':""}</td><td title="${escA(x.cargo||"")}">${escA(x.cargo||"-")}</td><td title="${escA(x.owner||"")}">${escA(x.owner||"-")}</td><td>${escA(x.mgr||"")}</td>
       <td class="r">${won(a.rv)}</td><td class="r">${won(a.co)}</td><td class="r${a.pr<0?" neg":""}">${won(a.pr)}</td><td class="r${a.pr<0?" neg":""}">${pct(a.pr,a.rv)}</td>
-      <td class="sma"><button class="smv" data-pdf="${x.id}" title="이 마감을 PDF로 저장" aria-label="PDF로 저장"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 1.5h9l3 3v9a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4.5 1.5v4h6v-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><rect x="8" y="2.6" width="1.4" height="2" fill="currentColor"/><rect x="4" y="9" width="8" height="5.5" rx=".5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button class="sme" data-edit="${x.id}" title="이 마감 고치기">수정</button><button class="smx" data-del="${x.id}" title="이 마감 지우기" aria-label="지우기">✕</button></td></tr>`+smDetail(x);}).join("")
+      <td class="sma"><button class="smv" data-pdf="${x.id}" title="이 마감을 PDF로 저장" aria-label="PDF로 저장"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 1.5h9l3 3v9a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4.5 1.5v4h6v-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><rect x="8" y="2.6" width="1.4" height="2" fill="currentColor"/><rect x="4" y="9" width="8" height="5.5" rx=".5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><button class="smh2" data-hist="${x.id}" title="${escA(histTip(x))}" aria-label="수정 기록"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="sme" data-edit="${x.id}" title="이 마감 고치기">수정</button><button class="smx" data-del="${x.id}" title="이 마감 지우기" aria-label="지우기">✕</button></td></tr>`+smDetail(x);}).join("")
       :`<tr><td colspan="9" class="none">저장한 마감 없음</td></tr>`;
     const S={rv:0,co:0,pr:0};L.forEach(x=>{S.rv+=x.pl.all.rv;S.co+=x.pl.all.co;S.pr+=x.pl.all.pr;});
     $(fid).innerHTML=L.length?`<tr><td colspan="4">합계</td><td class="r">${won(S.rv)}</td><td class="r">${won(S.co)}</td><td class="r${S.pr<0?" neg":""}">${won(S.pr)}</td><td class="r">${pct(S.pr,S.rv)}</td><td></td></tr>`:"";};
@@ -4518,6 +4530,66 @@ $("revTbl").addEventListener("click",e=>{const b=e.target.closest("[data-invx]")
       drawInvList();}
     draw("rev");try{invCount();}catch(_){}
     toast("거래명세서를 취소했어요",`명세서 ${b.dataset.n} · ${won(sum)}원이 수익에서 빠졌어요`);});});
+
+/* ---------- 수정 기록 (월별 실적 요약의 🕒) ---------- */
+function histOf(x){return Array.isArray(x.hist)&&x.hist.length?x.hist:[{at:x.savedAt,by:x.by||x.mgr||"",act:"저장",rv:x.pl&&x.pl.all.rv,co:x.pl&&x.pl.all.co}];}
+function hTime(t){const d=new Date(t);return isNaN(d)?"-":`${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;}
+function histTip(x){const h=histOf(x),l=h[h.length-1];return `수정 기록 ${h.length}번 · 마지막 ${hTime(l.at)} ${l.by||""}`;}
+function showHist(x){let m=$("histBox");if(!m){m=document.createElement("div");m.id="histBox";m.className="modal-bg";document.body.appendChild(m);}
+  const h=histOf(x).slice().reverse(),df=(a,b)=>{if(a==null||b==null)return "";const d=a-b;return d?`<span class="${d>0?"up":"dn"}">${d>0?"+":"−"}${won(Math.abs(d))}</span>`:"<span style='color:var(--mute)'>변화 없음</span>";};
+  m.innerHTML=`<div class="modal askm hsm" role="dialog" aria-modal="true"><div class="mb"><b class="askt">수정 기록 · ${escA(x.ship||x.owner||x.cargo||"")}</b>
+    <p style="margin:2px 0 6px;color:var(--mute)">${escA(x.type||"본선")} · ${+String(x.month).slice(5,7)}월 마감 · 저장할 때마다 누가 · 언제 · 금액을 남겨요 (최근 30번)</p>
+    <div class="hsw"><table class="hst2"><thead><tr><th>언제</th><th>누가</th><th>내용</th><th class="r">매출액</th><th class="r">하불액</th><th class="r">매출 변화</th></tr></thead><tbody>
+    ${h.map((e,i)=>`<tr><td>${hTime(e.at)}</td><td>${escA(e.by||"-")}</td><td>${escA(e.act||"저장")}</td><td class="r">${e.rv!=null?won(e.rv):"-"}</td><td class="r">${e.co!=null?won(e.co):"-"}</td><td class="r">${i<h.length-1?df(e.rv,h[i+1].rv):""}</td></tr>`).join("")}
+    </tbody></table></div><div class="askb"><button type="button" class="btn fill" data-x>닫기</button></div></div></div>`;
+  m.classList.add("on");m.onclick=e=>{if(e.target===m||e.target.closest("[data-x]"))m.classList.remove("on");};}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hist]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const x=closings.find(r=>r.id===b.dataset.hist);if(x)showHist(x);},true);
+
+/* ---------- 데이터 백업 : 내려받기 · 불러오기 ----------
+   마감 · 선ㆍ미청구 · 월별 하역 비용 · 입항 스케쥴 · 내 할 일을 파일 하나(.json)로 받아 둬요.
+   계정 · 비밀번호는 넣지 않아요 */
+const LS_BK="unloadClose.bkAt";
+function bkData(){const me=(window.SB_USER||{}).id,td="unloadClose.todo."+me;let todo=null;try{todo=JSON.parse(localStorage.getItem(td)||"null");}catch(_){}
+  return {app:"sebang-jb",ver:1,at:new Date().toISOString(),by:meNm(),data:{closings:closings.filter(x=>!x.deleted),pb:PB,sch:window.SCH_API?SCH_API.all():{},hc:HCM,todo:me&&todo?{[me]:todo}:{}}};}
+function bkDown(){const b=bkData(),d=new Date(),nm=`세방전북지사_백업_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(b)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  try{localStorage.setItem(LS_BK,b.at);}catch(_){}
+  toast("백업 파일을 내려받았어요",`${nm} · 마감 ${b.data.closings.length}건`);}
+function bkCount(b){const D=b.data||{},n=o=>Object.keys(o||{}).filter(k=>/^\d{4}-\d{2}$/.test(k)).length;return {c:(D.closings||[]).filter(x=>!x.deleted).length,pb:n(D.pb),hc:n(D.hc),sch:n(D.sch)};}
+async function bkRestore(b){const D=b.data||{},now=new Date().toISOString();let add=0,upd=0,keep=0;
+  // 마감 : 지금 있는 것은 그대로 두고, 없어진 것은 다시 넣고, 백업이 더 최근이면 백업 것으로
+  (D.closings||[]).filter(x=>x&&!x.deleted&&x.pl).forEach((x,j)=>{const i=closings.findIndex(y=>y.id===x.id||(x.key&&y.key===x.key));
+    const h=histOf(x).concat([{at:now,by:meNm(),act:"백업에서 되살림",rv:x.pl.all.rv,co:x.pl.all.co}]).slice(-30);
+    if(i>=0){if(String(closings[i].savedAt||"")>=String(x.savedAt||"")){keep++;return;}closings[i]=Object.assign({},x,{id:closings[i].id,savedAt:now,hist:h});upd++;}
+    else{closings.push(Object.assign({},x,{id:"c"+Date.now()+"_"+j,savedAt:now,hist:h}));add++;}});
+  persist();
+  // 선ㆍ미청구 · 하역 비용 · 입항 스케쥴 : 백업에 있는 달은 백업 내용으로
+  const okM=m=>/^\d{4}-\d{2}$/.test(m);
+  Object.keys(D.pb||{}).filter(okM).forEach(m=>PB[m]=D.pb[m]);pbSave();
+  const ps=Object.keys(D.hc||{}).filter(okM).map(m=>{HCM[m]=D.hc[m];return Promise.resolve(hcPutDb(m)).catch(()=>{});});
+  Object.keys(D.sch||{}).filter(okM).forEach(m=>{try{SCH_API.set(m,D.sch[m]);document.dispatchEvent(new CustomEvent("sb-sch",{detail:m}));}catch(_){}});
+  const me=(window.SB_USER||{}).id;if(me&&D.todo&&D.todo[me])try{localStorage.setItem("unloadClose.todo."+me,JSON.stringify(D.todo[me]));}catch(_){}
+  await Promise.all(ps);
+  toast("백업을 불러왔어요",`마감 ${add}건 되살림 · ${upd}건 바꿈 · ${keep}건은 지금 것이 더 최근이라 그대로 · 잠시 뒤 새로 열어요`);
+  setTimeout(()=>location.reload(),2600);}
+function bkOpen(){let m=$("bkBox");if(!m){m=document.createElement("div");m.id="bkBox";m.className="modal-bg";document.body.appendChild(m);}
+  let last="";try{last=localStorage.getItem(LS_BK)||"";}catch(_){}
+  const ld=last?Math.floor((Date.now()-new Date(last))/864e5):null;
+  m.innerHTML=`<div class="modal askm bkm" role="dialog" aria-modal="true"><div class="mb"><b class="askt">데이터 백업</b>
+    <p>마감 · 선ㆍ미청구 · 월별 하역 비용 · 입항 스케쥴 · 내 할 일을 <b>파일 하나</b>로 받아 둬요. 한 달에 한 번, 마감이 끝나면 받아 두시길 권해요. (계정 · 비밀번호는 들어가지 않아요)</p>
+    <div class="bkb"><button type="button" class="btn fill" data-bk="down">⬇ 백업 내려받기</button><button type="button" class="btn" data-bk="up">⬆ 백업 불러오기</button></div>
+    <div class="bkt">${last?`이 PC 마지막 백업 · ${hTime(last)}${ld>=30?` <b style="color:#d92d20">(${ld}일 지났어요)</b>`:""}`:"이 PC에서는 아직 백업한 적이 없어요"}</div>
+    <div class="askb"><button type="button" class="btn" data-x>닫기</button></div></div></div>`;
+  m.classList.add("on");
+  m.onclick=e=>{if(e.target===m||e.target.closest("[data-x]")){m.classList.remove("on");return;}const k=e.target.closest("[data-bk]");if(!k)return;
+    if(k.dataset.bk==="down"){bkDown();m.classList.remove("on");}else{m.classList.remove("on");$("bkFile").click();}};}
+$("bkBtn").onclick=bkOpen;
+$("bkFile").onchange=async()=>{const f=$("bkFile").files[0];$("bkFile").value="";if(!f)return;
+  let b=null;try{b=JSON.parse(await f.text());}catch(_){}
+  if(!b||b.app!=="sebang-jb"||!b.data){toast("백업 파일이 아니에요","「데이터 백업」에서 내려받은 .json 파일을 골라 주세요",true);return;}
+  const n=bkCount(b);
+  askBox("이 백업을 불러올까요?",`${hTime(b.at)} ${b.by||""} 백업 · 마감 ${n.c}건 · 선ㆍ미청구 ${n.pb}달 · 하역 비용 ${n.hc}달 · 입항 스케쥴 ${n.sch}달. 마감은 지금 있는 것은 그대로 두고 없어진 것만 되살려요. 선ㆍ미청구 · 하역 비용 · 입항 스케쥴은 백업에 있는 달을 백업 내용으로 바꾸고, 팀 시트에도 반영돼요.`,[["불러오기","go"]],a=>{if(a)bkRestore(b);});};
 
 showPage("home");
 $("closeMon").addEventListener("change",()=>{drawPerf();hcApply($("closeMon").value);if(document.body.classList.contains("pg-sch"))drawSch();else if(document.body.classList.contains("pg-hc"))drawHc();else if(document.body.classList.contains("pg-pb"))drawPb();else if(document.body.classList.contains("pg-sum"))drawSummary();});
