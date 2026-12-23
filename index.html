@@ -1941,7 +1941,7 @@ body.cap .shiph .shpk i{display:none}
         <button class="pill hide-tv" id="btnTheme" title="밝게 · 어둡게 · 시스템 설정 따라가기">◐ <span id="themeLbl">자동</span></button>
         <button class="pill" id="btnFull">⛶ 전체화면</button>
       </div>
-      <button type="button" class="pill dwpill" id="dwPill" hidden title="눌러서 일일 작업 현황 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle class="dpr" cx="10" cy="10" r="7.5" fill="none" stroke="#5fd38d" stroke-width="3" stroke-linecap="round" stroke-dasharray="47.1" stroke-dashoffset="47.1" transform="rotate(-90 10 10)"/></svg><span class="dpt">작업 현황</span></button>
+      
     </div>
     <div class="headrow">
       <div><h1>세방 전북지사</h1></div><div class="mperf" id="mPerf"></div>
@@ -4922,7 +4922,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     b.querySelector(".dpt").innerHTML=`작업 <b>${Math.round(p*100)}%</b> · 오늘 ${d.today.length}척`;
     b.title=`일일 작업 현황 · ${md(d.day)} 보고${d.who?" · "+d.who:""}\n당월 B/L ${W(T.bl)}톤 · 누계 ${W(T.cum)}톤 (${Math.round(p*100)}%)\n작업중 ${nr}척 · 오늘 작업 ${d.today.length}척\n눌러서 첫 화면에서 보기`;
     b.hidden=false;b.classList.add("side");const r=b.getBoundingClientRect();if(r.right>innerWidth-10)b.classList.remove("side");}
-  $("dwPill").onclick=()=>{showPage("home");setTimeout(()=>{const h=$("hdw");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});},60);};
+  if($("dwPill"))$("dwPill").onclick=()=>{showPage("home");setTimeout(()=>{const h=$("hdw");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});},60);};
   addEventListener("resize",pill);
   setTimeout(()=>{pill();remote(true);},2500);setInterval(()=>remote(true),10*60*1000);
   window.DW_API={draw,load,parseDay,remote,data:()=>D};
