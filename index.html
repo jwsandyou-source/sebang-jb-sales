@@ -1316,6 +1316,103 @@ body.cap .closehd .mnav{visibility:hidden}
 .own2>input[data-k="name"]{flex:1 1 auto;min-width:0}
 #revTbl .own2 input.own{color:var(--mute)}
 #revTbl{table-layout:fixed}
+/* ===== 일일 작업 현황 ===== */
+
+.bar{position:relative}
+.dwpill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13.5px;padding:7px 13px;font-weight:600;font-variant-numeric:tabular-nums}
+.dwpill svg{width:20px;height:20px;flex:none}.dwpill .dpt b{font-weight:800}
+.dwpill.side{position:absolute;left:calc(100% + 22px);top:50%;transform:translateY(-50%)}
+.dwpill:not(.side){display:none}
+.dwpill[hidden]{display:none!important}
+@media print{.dwpill{display:none!important}}
+.dwlive{font-size:12px;color:#12a150;font-weight:600}.dwlive.off{color:var(--mute)}
+.pgdw{display:flex;flex-direction:column;gap:16px}
+.dwhd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dwhd h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px}.dwhd .sp{flex:1}
+.dwmeta{font-size:13px;color:var(--mute)}.dwmeta b{color:var(--ink)}
+.dwbtn{font:inherit;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:10px;border:1px solid var(--sea);background:var(--sea);color:#fff;cursor:pointer}.dwbtn:hover{filter:brightness(1.12)}
+.dwsel{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:var(--ink)}
+.dwdrop{display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px dashed color-mix(in srgb,var(--sea) 45%,var(--line));border-radius:14px;padding:34px 16px;cursor:pointer;background:color-mix(in srgb,var(--sea) 4%,var(--bg));text-align:center}
+.dwdrop span{font-size:13px;color:var(--mute)}.dwdrop.over,.dwdrop:hover{background:color-mix(in srgb,var(--sea) 10%,var(--bg));border-color:var(--sea)}
+.pgdw.over{outline:2px dashed var(--sea);outline-offset:6px;border-radius:12px}
+.dwkpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.dwkpi div{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.dwkpi i{font-style:normal;font-size:12.5px;color:var(--mute);font-weight:600}
+.dwkpi b{font-size:22px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap}.dwkpi b small{font-size:13px;font-weight:600;color:var(--mute);margin-left:2px}
+.dwkpi span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dwkpi .tot{background:var(--sea);border-color:var(--sea);color:#fff}.dwkpi .tot i,.dwkpi .tot span,.dwkpi .tot b small{color:rgba(255,255,255,.78)}
+.dwbox{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.dwbox h3{margin:0 0 12px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dwbox h3 small{font-size:12.5px;font-weight:500;color:var(--mute)}
+.dwgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.dwtoday{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dwcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.dwcard .t{display:flex;align-items:baseline;gap:8px}.dwcard .t b{font-size:15px}.dwcard .t em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:auto;white-space:nowrap}
+.dwcard .s{font-size:12.5px;color:var(--mute)}.dwcard .n{font-size:12.5px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.dwfil{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dwfil button{font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);cursor:pointer}
+.dwfil button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.dwrows{display:flex;flex-direction:column}
+.dwr{display:grid;grid-template-columns:64px minmax(130px,1.1fr) minmax(120px,1fr) minmax(160px,2.2fr) 150px;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13.5px}
+.dwr:last-child{border-bottom:0}.dwr.h{font-size:12px;color:var(--mute);font-weight:600;padding-top:0}
+.dwr .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dwr .nm small,.dwr .cg small{color:var(--mute);font-size:12px}
+.dwr .cg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dwr .nv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.dwr .nv small{display:block;font-size:12px;color:var(--mute)}
+.dwst{font-size:11.5px;font-weight:700;padding:3px 0;border-radius:999px;text-align:center;white-space:nowrap}
+.dwst.run{background:#e6f0fd;color:#1f5fbf}.dwst.done{background:#e3f5ea;color:#0e7a3c}.dwst.wait{background:#eef1f4;color:#5b6675}
+.dwbar{position:relative;height:12px;border-radius:6px;background:#e8edf3;overflow:hidden}
+.dwbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px;background:#2f80ed}
+.dwbar i.done{background:#12a150;border-radius:6px}.dwbar i.full{border-radius:6px}
+.dwpct{font-size:11.5px;color:var(--mute);margin-top:3px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.dwleg{display:flex;gap:14px;font-size:12px;color:var(--mute);font-weight:500}.dwleg span{display:inline-flex;align-items:center;gap:5px}.dwleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dwown{display:flex;flex-direction:column;gap:10px}
+.dwo{display:grid;grid-template-columns:minmax(80px,1fr) minmax(120px,2fr);gap:10px;align-items:center;font-size:13.5px}
+.dwo .a b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dwo .a small{font-size:12px;color:var(--mute)}
+.dwempty{padding:40px;text-align:center;color:var(--mute)}
+
+/* 첫 화면 · 일일 작업 현황 */
+.hdw{--tone:#1b3a6b;border:1px solid light-dark(#e2e8ef,#22344a);border-radius:16px;background:light-dark(linear-gradient(180deg,#f8fafc 0,#fcfdfe 100%),linear-gradient(180deg,#0d1b2a 0,#0a1622 100%));padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.hdw.over{outline:2px dashed var(--sea2);outline-offset:2px}
+.hdw-h{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.hdw-h h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hdw-h h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 18%,transparent)}
+.hdw-pv{--tone:#2f7fe0;border-color:light-dark(#d6e6f8,#1d3a57);background:light-dark(linear-gradient(180deg,#f2f8ff 0,#f8fbff 100%),linear-gradient(180deg,#0d2236 0,#0a1b2b 100%))}
+.hdw-m{font-size:13.5px;color:var(--mute);white-space:nowrap}.hdw-m b{color:var(--ink)}
+.hdw-h .sp{flex:1}
+.hdw-s{display:flex;gap:6px;flex-wrap:wrap}.hdw-s span{font-size:12.5px;color:var(--mute);background:light-dark(#fff,#0b1a28);border:1px solid light-dark(#dbe7f3,#1f3446);border-radius:999px;padding:4px 11px;white-space:nowrap}.hdw-s b{color:var(--ink);font-variant-numeric:tabular-nums}
+.hdw-d{display:flex;align-items:center;gap:4px}
+.hdw-d button,.hdw-d input{font:inherit;font-size:13.5px;height:34px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;cursor:pointer}
+.hdw-d button{width:34px;font-size:11px;color:var(--mute)}.hdw-d button.t{width:auto;padding:0 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.hdw-d button:disabled{opacity:.35;cursor:default}.hdw-d button:not(:disabled):hover{border-color:var(--sea2)}
+.hdw-d input{padding:0 9px;font-weight:600;font-variant-numeric:tabular-nums}
+.hdw-pk{font:inherit;font-size:13px;font-weight:700;height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--sea);background:var(--sea);color:#fff;cursor:pointer;white-space:nowrap}.hdw-pk:hover{filter:brightness(1.12)}
+.hdw-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.hdw-c{border:1px solid light-dark(#e3eaf0,#1f3446);border-radius:14px;background:light-dark(#fff,#0b1a28);padding:12px 14px 14px;display:flex;flex-direction:column;align-items:stretch;gap:10px;box-shadow:0 1px 3px rgba(15,29,42,.05)}
+.hdw-top{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:22px}
+.hdw-b{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.hdw-st{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--pc);white-space:nowrap}
+.hdw-r{width:128px;height:128px;align-self:center;display:block}
+.hdw-r .tr{stroke:light-dark(#e6edf2,#1f3446)}
+.hdw-r .pv{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.hdw-r .pl{font-size:11.5px;fill:var(--mute)}
+.hdw-n{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.hdw-n b{font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+.hdw-n span{font-size:13.5px;color:var(--ink)}.hdw-n i{font-style:normal;font-size:11.5px;color:var(--mute);margin-right:6px}
+.hdw-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid light-dark(#e8eef4,#1f3446);border-radius:10px;background:light-dark(#f7f9fc,#0e2030);overflow:hidden}
+.hdw-q div{display:flex;flex-direction:column;align-items:center;padding:7px 4px;gap:1px}.hdw-q div+div{border-left:1px solid var(--line)}
+.hdw-q i{font-style:normal;font-size:11.5px;color:var(--mute)}.hdw-q b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.hdw-q b.ov{color:var(--acc)}
+.hdw-p{display:flex;flex-direction:column;gap:4px}
+.hdw-p div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:2px 2px;border-bottom:1px dashed var(--line)}.hdw-p div:last-child{border-bottom:0}
+.hdw-p i{font-style:normal;color:var(--mute);font-size:12.5px;white-space:nowrap}.hdw-p b{font-weight:700;text-align:right}
+.hdw-p.e{font-size:12.5px;color:var(--mute);text-align:center}
+.hdw-f{font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
+.hdw-e{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px;text-align:center;background:light-dark(#fff,#0b1a28);border-radius:10px;color:var(--mute);font-size:13.5px}.hdw-e b{color:var(--ink);font-size:14.5px}
+.hdw-al{display:flex;align-items:center;gap:10px;font-size:13.5px;color:light-dark(#8a4b00,#ffd18a);background:light-dark(#fff6e6,#2e2410);border:1px solid light-dark(#f8dcaa,#5a4416);border-radius:10px;padding:9px 14px}.hdw-al[hidden]{display:none}.hdw-al b{font-size:12px;font-weight:800;color:#fff;background:#f59e0b;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.hdw-lk{font:inherit;background:none;border:0;color:var(--sea2);font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+@media screen, print and (min-width:1641px){body.pg-home .hdw{width:calc(100% + (calc(var(--vw,1vw)*100) - 1400px)/2 - 18px)}}
+.dwtip{position:fixed;z-index:6000;pointer-events:none;background:#0f2233;color:#fff;font-size:12.5px;line-height:1.55;padding:9px 12px;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.25);max-width:320px;display:none}
+.dwtip b{font-size:13.5px}.dwtip .m{color:rgba(255,255,255,.7)}
+details.dwout summary{cursor:pointer;font-size:14px;font-weight:700}
+@media (max-width:1100px){.dwgrid{grid-template-columns:1fr}.dwkpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.dwhd .scb,.dwsel,.dwfil{display:none}}
+
 #scEtc .eah td{padding:8px 12px;border:0}#scEtc .eauto{display:block;font-style:normal;font-size:12.5px;color:#1f6fd6;background:#eaf2fd;border-radius:8px;padding:7px 12px}
 /* 오늘 배차 현황 (70005306 계정만) — 위 띠 오른쪽 끝 */
 .dsum{display:flex;align-items:center;gap:10px;font:inherit;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:6px 14px 6px 8px;cursor:pointer;text-align:left;height:80px;box-sizing:border-box;align-self:center;flex:none}
@@ -1844,6 +1941,7 @@ body.cap .shiph .shpk i{display:none}
         <button class="pill hide-tv" id="btnTheme" title="밝게 · 어둡게 · 시스템 설정 따라가기">◐ <span id="themeLbl">자동</span></button>
         <button class="pill" id="btnFull">⛶ 전체화면</button>
       </div>
+      <button type="button" class="pill dwpill" id="dwPill" hidden title="눌러서 일일 작업 현황 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle class="dpr" cx="10" cy="10" r="7.5" fill="none" stroke="#5fd38d" stroke-width="3" stroke-linecap="round" stroke-dasharray="47.1" stroke-dashoffset="47.1" transform="rotate(-90 10 10)"/></svg><span class="dpt">작업 현황</span></button>
     </div>
     <div class="headrow">
       <div><h1>세방 전북지사</h1></div><div class="mperf" id="mPerf"></div>
@@ -1945,7 +2043,14 @@ body.cap .shiph .shpk i{display:none}
       </div>
     </section>
     <section id="pgHome" class="pghome" hidden>
-      <section class="wj"><figure class="wj-c wj-pz" id="wjPz"><img class="sl on" alt="" draggable="false" src="img_6.jpg"><img class="sl" alt="" draggable="false" src="img_7.jpg"><img class="sl" alt="" draggable="false" src="img_8.jpg"><img class="sl" alt="" draggable="false" src="img_9.jpg"></figure></section>
+      <section class="hdw" id="hdw">
+        <div class="hdw-h"><h2>일일 작업 현황</h2><span class="hdw-m" id="dwMeta"></span><span class="dwlive off" id="dwLive"></span><span class="sp"></span>
+          <div class="hdw-s" id="dwSum"></div>
+          <div class="hdw-d"><button type="button" id="dwPrev" aria-label="이전 보고일">◀</button><input type="date" id="dwDate" aria-label="날짜 고르기"><button type="button" id="dwNext" aria-label="다음 보고일">▶</button><button type="button" id="dwToday" class="t">최근</button></div></div>
+        <div class="hdw-al" id="dwAlert" hidden></div>
+        <div class="hdw-g" id="dwBody"></div>
+      </section>
+      
       <div class="hm-row1">
         <div class="hm-card hm-clock"><h3>시계</h3><svg id="aclock" viewBox="0 0 200 200"></svg><div class="hm-dig" id="hmDig">--:--:--</div><div class="hm-dday" id="hmDday"></div></div>
         <div class="hm-card"><h3>달력</h3>
@@ -1964,6 +2069,10 @@ body.cap .shiph .shpk i{display:none}
           <div class="hm-scroll"><table class="hm-tt" id="tideTbl"></table></div>
           <div class="hm-note">출처: 바다타임(badatime.com) 군산외항 물때표(국립해양조사원 자료) · 저장해 둔 값이라 12월 말까지만 나와요.</div></div>
       </div>
+      <section class="hdw hdw-pv" id="hdwPrev">
+        <div class="hdw-h"><h2>전일 작업 현황</h2><span class="hdw-m" id="dwPrevMeta"></span></div>
+        <div class="hdw-g" id="dwPrevBody"></div>
+      </section>
     </section>
     <section id="pgSch" class="pgsch" hidden>
       <div class="sc-kpi" id="scKpi"></div>
@@ -3780,7 +3889,7 @@ hcDb("readonly",st=>{const r=st.openCursor();r.onsuccess=()=>{const c=r.result;i
    월말 마감 · 월별 하역 비용 · 선ㆍ미청구를 구글 시트에 함께 쌓고, 15초마다 팀원 자료를 받아요.
    비밀번호를 넣은 PC만 주고받아요 (비밀번호는 Apps Script 스크립트 속성 PASSWORD). */
 (function(){
-  const GS_URL="https://script.google.com/macros/s/AKfycbzXlYVnTSVSL7sN7ayZhCf3jUtFPZyinSO_j-Wh219NJBK3Wohl7ZfqxlhpxuEK_jU9/exec";
+  const GS_URL="https://script.google.com/macros/s/AKfycbzXlYVnTSVSL7sN7ayZhCf3jUtFPZyinSO_j-Wh219NJBK3Wohl7ZfqxlhpxuEK_jU9/exec";window.SB_GS=GS_URL;
   const LS_PW="unloadClose.gsPw",LS_SEEN="unloadClose.gsSeen",LS_AT="unloadClose.gsAt",LS_DEL="unloadClose.gsDel",EVERY=15000; // gsDel : 이 PC에서 지운 마감 (시트에서 지워질 때까지 기억)
   const pw=()=>{try{return localStorage.getItem(LS_PW)||"";}catch(e){return "";}};
   const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")||d;}catch(e){return d;}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
@@ -4681,6 +4790,144 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     const at=data.rev.map(r=>r.adj).lastIndexOf("pbal");data.rev.splice(at+1,0,...Z);
     syncPdec();window.__drawTbl("rev");try{balDraw();}catch(_){}
     toast("마감 후 선청구 잔액을 0으로 만들었어요",`선청구 증가 −${won(tot)}원 · 저장하려면 「데이터 저장하기」를 눌러 주세요`);});},true);
+
+/* ---------- 일일 작업 현황 : 메일로 오는 「일일작업현황」 엑셀을 읽어 모선 · 화주별로 얼마나 했고 남았는지 ---------- */
+(function(){
+  const LS="unloadClose.dw";let D=null;try{D=JSON.parse(localStorage.getItem(LS)||"null");}catch(_){}
+  let day=null,picked=false;
+  const z=v=>String(v==null?"":v).replace(/\s+/g,"");
+  const num=v=>{if(typeof v==="number")return v;const n=parseFloat(String(v==null?"":v).replace(/[^\d.\-]/g,""));return isFinite(n)?n:0;};
+  const ymd=v=>{if(typeof v==="number"&&v>20000){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10);}
+    if(v instanceof Date)return v.toISOString().slice(0,10);const m=String(v||"").match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`:"";};
+  const md=s=>s?`${+s.slice(5,7)}/${+s.slice(8,10)}`:"";
+  const t=v=>String(v==null?"":v).trim();
+  /* 시트 하나(하루)를 읽어요 */
+  function parseDay(g,name,yr){
+    let rep="",who="";g.slice(0,6).forEach(r=>(r||[]).forEach((c,j)=>{if(/보고자/.test(t(c))){}if(/^책임/.test(t(c)))who=t(c).replace(/^책임\s*/,"").replace(/\s+/g,"");}));
+    for(let i=0;i<6&&!rep;i++)(g[i]||[]).forEach(c=>{if(!rep&&typeof c==="number"&&c>40000)rep=ymd(c);});
+    const mm=String(name).match(/(\d{1,2})월\s*\(\s*(\d{1,2})\s*\)/);
+    if(mm){const y=rep?rep.slice(0,4):String(yr||new Date().getFullYear());rep=`${y}-${mm[1].padStart(2,"0")}-${mm[2].padStart(2,"0")}`;}
+    const sec=[];g.forEach((r,i)=>{const a=t(r&&r[0]);if(/^◈/.test(a))sec.push({i,k:/외주/.test(a)?"out":/금일/.test(a)&&/본선/.test(a)?"today":/전일/.test(a)&&/본선/.test(a)?"done":"etc"});});
+    const rowsOf=(si)=>{const s=sec[si],e=sec[si+1]?sec[si+1].i:g.length,R=[];let h=-1;
+      for(let i=s.i+1;i<e;i++){const r=g[i]||[];if(h<0){if(r.some(c=>/선명|입항모선/.test(z(c))))h=i;continue;}
+        if(/^합/.test(z(r[0])))break;if(!t(r[2])||/^(선명|입항모선|모선)$/.test(z(r[2])))continue;R.push(r);}return R;};
+    const ships=[],outs=[],today=[];
+    sec.forEach((s,si)=>{
+      if(s.k==="done"||s.k==="out")rowsOf(si).forEach(r=>{const d1=num(r[9]);
+        const o={berth:t(r[0])+" "+t(r[1]),ship:t(r[2]),eta:ymd(r[3]),cargo:t(r[4]),owner:t(r[5]),kind:t(r[6])||"하역",bl:num(r[7]),day:d1>=1||d1===0?d1:null,cum:num(r[11]),rem:num(r[13]),
+          start:ymd(r[16]),end:ymd(r[18]),hours:t(r[20]),sv:t(r[21]),note:t(r[22])};
+        o.done=/작업\s*종료|완료/.test(o.note)||(!!o.end&&o.rem<=0);(s.k==="out"?outs:ships).push(o);});
+      if(s.k==="today")rowsOf(si).forEach(r=>today.push({berth:t(r[0])+" "+t(r[1]),ship:t(r[2]),eta:ymd(r[3]),cargo:t(r[4]),owner:t(r[5]),bl:num(r[7]),rem:num(r[9]),time:t(r[11]),sup:[r[13],r[14],r[18]].map(t).filter(Boolean).join(" · "),sv1:t(r[13]),sv2:t(r[14]),sv3:t(r[18]),ppl:num(r[21])}));
+    });
+    let etc=[];const ei=sec.findIndex(s=>s.k==="etc");if(ei>=0){const e=sec[ei+1]?sec[ei+1].i:g.length;for(let i=sec[ei].i+1;i<e;i++){const a=t(g[i]&&g[i][0]);if(/^▶/.test(a))etc.push(a.replace(/^▶\s*/,""));}}
+    return {day:rep,who,ships,outs,today,etc};
+  }
+  async function readFile(f){await loadSheetJS();const wb=XLSX.read(await f.arrayBuffer(),{type:"array",cellDates:false});
+    const days={};let yr="";const m=f.name.match(/(\d{2})\s*-\s*(\d{1,2})\s*월/);if(m)yr="20"+m[1];
+    wb.SheetNames.forEach(n=>{if(!/\d+월\s*\(\s*\d+\s*\)/.test(n))return;const g=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});
+      const d=parseDay(g,n,yr);if(d.day&&(d.ships.length||d.today.length))days[d.day]=d;});
+    if(!Object.keys(days).length)throw new Error("「일일 작업 현황」 시트를 찾지 못했어요");
+    return days;}
+  async function load(files){const f=[...files].find(x=>/\.xlsx?$/i.test(x.name));if(!f)return;
+    try{const days=await readFile(f);D={file:f.name,at:new Date().toISOString(),by:(typeof meNm==="function"&&meNm())||"",days:Object.assign((D&&D.days)||{},days)};
+      const ks=Object.keys(D.days).sort();ks.slice(0,Math.max(0,ks.length-62)).forEach(k=>delete D.days[k]);   // 최근 두 달 치만
+      try{localStorage.setItem(LS,JSON.stringify(D));}catch(_){}
+      day=Object.keys(days).sort().pop();draw();pill();toast("일일작업현황을 읽었어요",`${f.name} · ${Object.keys(days).length}일 치 · 최근 ${md(day)}`);}
+    catch(e){toast("파일을 읽지 못했어요",e.message||String(e),true);}}
+  /* 그리기 : 첫 화면 「일일 작업 현황」 + 맨 밑 「전일 작업 현황」 */
+  const W=v=>Math.round(v).toLocaleString("ko-KR");
+  const dOf=k=>{const x=new Date(k+"T00:00");return `${x.getMonth()+1}월 ${x.getDate()}일 (${"일월화수목금토"[x.getDay()]})`;};
+  const addD=(k,n)=>{const x=new Date(k+"T00:00");x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+  const nm=s=>z(s).toUpperCase();
+  /* 진행률 색 : 30% 미만 빨강 · 30~80% 주황 · 80% 이상 초록 */
+  const pc=p=>p>=0.8?"#22c55e":p>=0.3?"#f59e0b":"#ef4444";
+  function ring(p,c){const R=46,C=2*Math.PI*R,q=Math.max(0,Math.min(1,p));
+    return `<svg viewBox="0 0 120 120" class="hdw-r" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" class="tr" stroke-width="11"/>
+      <circle cx="60" cy="60" r="${R}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-q)).toFixed(2)}" transform="rotate(-90 60 60)"/>
+      <text x="60" y="64" text-anchor="middle" class="pv" fill="${c}"${q>=0.995?' font-size="26"':""}>${Math.round(q*100)}<tspan font-size="15">%</tspan></text><text x="60" y="84" text-anchor="middle" class="pl">작업</text></svg>`;}
+  /* 감독 이름 : 파일에서 직접 읽었으면 칸별로, 메일 자동분은 「본선 · 선내 · 육상」 순서로 이어져 와요 */
+  function crew(x){if(!x)return [];if(x.sv1!=null||x.sv2!=null||x.sv3!=null)return [["본선감독",x.sv1],["선내감독",x.sv2],["육상감독",x.sv3]].filter(a=>a[1]);
+    const p=String(x.sup||"").split("·").map(s=>s.trim()).filter(Boolean);return p.length?[["본선감독",p[0]]].concat(p.length>1?[["선내·육상",p.slice(1).join(", ")]]:[]):[];}
+  function card(o){const p=o.bl>0?Math.max(0,Math.min(1,o.cum/o.bl)):0,c=o.done?"#2f7fe0":pc(p);
+    const ppl=(o.crew||[]).map(([k,v])=>`<div><i>${k}</i><b>${escA(v)}</b></div>`).join("")+(o.sv?`<div><i>검정사</i><b>${escA(o.sv)}</b></div>`:"");
+    return `<article class="hdw-c${o.done?" done":""}" style="--pc:${c}" data-tip="${escA(o.tip||"")}">
+      <div class="hdw-top"><span class="hdw-b">${escA(o.berth||"")}</span>${o.badge?`<span class="hdw-st">${o.badge}</span>`:""}</div>
+      ${ring(p,c)}
+      <div class="hdw-n"><b>${escA(o.ship)}</b><span><i>화주</i>${escA(o.owner||"-")}</span><span><i>화물</i>${escA(o.cargo||"-")}</span></div>
+      <div class="hdw-q"><div><i>B/L량</i><b>${W(o.bl)}</b></div><div><i>작업량</i><b>${W(o.cum)}</b></div><div><i>잔량</i><b class="${o.rem<0?"ov":""}">${o.rem<0?"+"+W(-o.rem):W(Math.max(0,o.rem))}</b></div></div>
+      ${ppl?`<div class="hdw-p">${ppl}</div>`:`<div class="hdw-p e">감독 정보 없음</div>`}
+      ${o.foot?`<div class="hdw-f">${o.foot}</div>`:""}</article>`;}
+  function draw(){const box=$("dwBody"),pb=$("dwPrevBody");if(!box)return;
+    const ks=D&&D.days?Object.keys(D.days).sort():[],di=$("dwDate");
+    $("dwLive").textContent=live;$("dwLive").classList.toggle("off",!live);
+    if(!ks.length){di.value="";$("dwMeta").textContent="";$("dwSum").innerHTML="";$("dwPrevMeta").textContent="";
+      box.innerHTML=`<div class="hdw-e"><b>아직 일일작업현황 자료가 없어요</b><span>${why==="nopw"?"이 브라우저에 동기화 비밀번호가 저장돼 있지 않아 메일 자료를 받지 못했어요. 「데이터 저장하기」 때 쓰는 동기화 비밀번호를 한 번 넣어 주세요.":why==="badpw"?"동기화 비밀번호가 맞지 않아 메일 자료를 받지 못했어요.":why==="net"||why==="err"?"메일 자료 서버에 연결하지 못했어요. 잠시 후 다시 확인해요.":"일일작업현황 메일 자료를 받아오는 중이에요…"}</span></div>`;pb.innerHTML="";return;}
+    if(!day)day=ks[ks.length-1];
+    {const now=new Date(),td=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"),lt=ks[ks.length-1],al=$("dwAlert");
+      const stale=!picked&&day===lt&&lt<td;al.hidden=!stale;
+      if(stale){const sd=k=>{const x=new Date(k+"T00:00");return `${x.getMonth()+1}/${x.getDate()}`;};al.innerHTML=`<b>알림</b> 오늘(${sd(td)}) 보고 전이라 ${lt===addD(td,-1)?"전날":"최근"}(${sd(lt)}) 자료를 불러왔습니다.`;}}
+    di.min=ks[0];di.max=ks[ks.length-1];di.value=day;
+    $("dwPrev").disabled=!ks.some(k=>k<day);$("dwNext").disabled=!ks.some(k=>k>day);
+    const d=D.days[day],yd=addD(day,-1);
+    if(!d){$("dwMeta").textContent=dOf(day);$("dwSum").innerHTML="";$("dwPrevMeta").textContent="";
+      const near=ks.reduce((a,k)=>Math.abs(new Date(k)-new Date(day))<Math.abs(new Date(a)-new Date(day))?k:a,ks[0]);
+      box.innerHTML=`<div class="hdw-e"><b>${dOf(day)} 보고가 없어요</b><span>가장 가까운 날은 <button type="button" class="hdw-lk" data-go="${near}">${dOf(near)}</button> 이에요</span></div>`;pb.innerHTML="";return;}
+    $("dwMeta").innerHTML=dOf(day);
+    const last=(D.days[yd]&&D.days[yd].today)||[];
+    const byShip=(L,s)=>L.find(x=>nm(x.ship)===nm(s));
+    /* 금일 작업 모선 */
+    const T=d.today.map(x=>{const pv=byShip(d.ships,x.ship),cum=Math.max(0,x.bl-x.rem);
+      return {ship:x.ship,berth:x.berth,cargo:x.cargo,owner:x.owner,bl:x.bl,cum,rem:x.rem,crew:crew(x),sv:pv&&pv.sv,
+        badge:cum>0?"이어서 작업":"신규 착수",foot:[x.time&&`예정 ${escA(x.time)}`,x.ppl?`배치 ${x.ppl}명`:"",pv&&pv.day>0?`전일 ${W(pv.day)}톤`:""].filter(Boolean).join(" · "),
+        tip:`<b>${escA(x.ship)}</b> <span class="m">${escA(x.berth)}</span><br>${escA(x.cargo)} · ${escA(x.owner)}<br>B/L ${W(x.bl)}톤 · 작업 ${W(cum)}톤 · 잔량 ${W(Math.max(0,x.rem))}톤${x.eta?`<br><span class="m">입항 ${md(x.eta)}</span>`:""}`};});
+    const S=T.reduce((a,o)=>(a.bl+=o.bl,a.cum+=o.cum,a.rem+=Math.max(0,o.rem),a),{bl:0,cum:0,rem:0});
+    $("dwSum").innerHTML=T.length?`<span>오늘 <b>${T.length}</b>척</span><span>B/L <b>${W(S.bl)}</b>톤</span><span>작업 <b>${W(S.cum)}</b>톤</span><span>잔량 <b>${W(S.rem)}</b>톤</span>`:"";
+    box.innerHTML=T.length?T.map(card).join(""):`<div class="hdw-e"><b>이날 본선 작업 예정이 없어요</b></div>`;
+    /* 전일 작업 종료 모선 */
+    const P=d.ships.map(o=>Object.assign({},o,{out:false})).concat(d.outs.map(o=>Object.assign({},o,{out:true}))).filter(o=>o.end===yd&&o.done);
+    $("dwPrevMeta").innerHTML=`${dOf(yd)} 작업 종료 · <b>${P.length}</b>척`;
+    pb.innerHTML=P.length?P.map(o=>{const w=byShip(last,o.ship);
+      return card({ship:o.ship,berth:o.berth,cargo:o.cargo,owner:o.owner,bl:o.bl,cum:o.cum,rem:o.rem,done:true,crew:crew(w),sv:o.sv,
+        badge:o.out?"외주 · 작업종료":"작업종료",foot:[o.start&&`${md(o.start)} ~ ${md(o.end)}`,o.hours&&escA(o.hours),o.day>0?`전일 ${W(o.day)}톤`:""].filter(Boolean).join(" · "),
+        tip:`<b>${escA(o.ship)}</b> <span class="m">${escA(o.berth)}</span><br>${escA(o.cargo)} · ${escA(o.owner)} · ${escA(o.kind||"")}<br>B/L ${W(o.bl)}톤 · 누계 ${W(o.cum)}톤${o.note?`<br>${escA(o.note)}`:""}`});}).join("")
+      :`<div class="hdw-e"><b>${dOf(yd)}에 작업을 마친 모선이 없어요</b></div>`;}
+  /* 마우스를 올리면 자세히 */
+  const tipEl=document.createElement("div");tipEl.className="dwtip";document.body.appendChild(tipEl);
+  document.addEventListener("mousemove",e=>{const el=e.target.closest&&e.target.closest(".hdw [data-tip]");if(!el||!el.dataset.tip){tipEl.style.display="none";return;}
+    tipEl.innerHTML=el.dataset.tip;tipEl.style.display="block";const r=tipEl.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tipEl.style.left=x+"px";tipEl.style.top=y+"px";});
+  $("dwDate").onchange=()=>{if($("dwDate").value){day=$("dwDate").value;picked=true;draw();}};
+  const step=n=>{const ks=D&&D.days?Object.keys(D.days).sort():[];const k=n<0?ks.filter(x=>x<day).pop():ks.find(x=>x>day);if(k){day=k;picked=true;draw();}};
+  $("dwPrev").onclick=()=>step(-1);$("dwNext").onclick=()=>step(1);
+  $("dwToday").onclick=()=>{const ks=D&&D.days?Object.keys(D.days).sort():[];if(ks.length){day=ks[ks.length-1];picked=false;draw();}};
+  $("hdw").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){day=b.dataset.go;picked=true;draw();}});
+  /* 지메일 → 앱스크립트가 정리해 둔 것을 자동으로 받아요 (열 때 · 10분마다) */
+  let lastTry=0,live="",why="";
+  async function remote(force){const url=window.SB_GS;let k="";try{k=localStorage.getItem("unloadClose.gsPw")||"";}catch(_){}
+    if(!url||!k){live="";why="nopw";draw();return;}if(!force&&Date.now()-lastTry<60000)return;lastTry=Date.now();
+    try{const r=await (await fetch(url+"?k="+encodeURIComponent(k)+"&dw=1&have="+encodeURIComponent((D&&D.remoteAt)||""))).json();
+      if(!r||!r.ok){live="";why=r&&r.err==="key"?"badpw":"err";draw();return;}why="";
+      const now=new Date(),hm=`${now.getHours()}:${String(now.getMinutes()).padStart(2,"0")}`;
+      if(r.same){live=`● 메일 자동 반영 · ${hm} 확인`;}
+      else if(r.dw&&r.dw.days){const keep=(D&&D.days)||{};D={file:r.dw.file,at:r.dw.at,mail:r.dw.mail,by:"메일 자동",remoteAt:r.dw.at,days:Object.assign(keep,r.dw.days)};
+        const ks=Object.keys(D.days).sort();ks.slice(0,Math.max(0,ks.length-62)).forEach(x=>delete D.days[x]);
+        try{localStorage.setItem(LS,JSON.stringify(D));}catch(_){}
+        if(!picked||!day)day=Object.keys(D.days).sort().pop();live=`● 메일 자동 반영 · ${hm} 확인`;}
+      else live=`● 메일 자동 반영 대기 중 · ${hm} 확인`;
+    }catch(_){live="";why="net";}
+    pill();draw();}
+  function pill(){const b=$("dwPill");if(!b)return;const ks=D&&D.days?Object.keys(D.days).sort():[];
+    if(!ks.length){b.hidden=true;return;}const d=D.days[ks[ks.length-1]],S=d.ships;
+    const T=S.reduce((a,o)=>(a.bl+=o.bl,a.cum+=o.cum,a),{bl:0,cum:0}),p=T.bl?T.cum/T.bl:0,nr=S.filter(o=>!o.done).length;
+    b.querySelector(".dpr").setAttribute("stroke-dashoffset",String(47.1*(1-Math.min(1,p))));
+    b.querySelector(".dpt").innerHTML=`작업 <b>${Math.round(p*100)}%</b> · 오늘 ${d.today.length}척`;
+    b.title=`일일 작업 현황 · ${md(d.day)} 보고${d.who?" · "+d.who:""}\n당월 B/L ${W(T.bl)}톤 · 누계 ${W(T.cum)}톤 (${Math.round(p*100)}%)\n작업중 ${nr}척 · 오늘 작업 ${d.today.length}척\n눌러서 첫 화면에서 보기`;
+    b.hidden=false;b.classList.add("side");const r=b.getBoundingClientRect();if(r.right>innerWidth-10)b.classList.remove("side");}
+  $("dwPill").onclick=()=>{showPage("home");setTimeout(()=>{const h=$("hdw");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});},60);};
+  addEventListener("resize",pill);
+  setTimeout(()=>{pill();remote(true);},2500);setInterval(()=>remote(true),10*60*1000);
+  window.DW_API={draw,load,parseDay,remote,data:()=>D};
+  draw();
+})();
 
 showPage("home");
 $("closeMon").addEventListener("change",()=>{drawPerf();hcApply($("closeMon").value);if(document.body.classList.contains("pg-sch"))drawSch();else if(document.body.classList.contains("pg-hc"))drawHc();else if(document.body.classList.contains("pg-pb"))drawPb();else if(document.body.classList.contains("pg-sum"))drawSummary();});
