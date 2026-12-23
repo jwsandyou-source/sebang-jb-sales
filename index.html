@@ -1316,6 +1316,7 @@ body.cap .closehd .mnav{visibility:hidden}
 .own2>input[data-k="name"]{flex:1 1 auto;min-width:0}
 #revTbl .own2 input.own{color:var(--mute)}
 #revTbl{table-layout:fixed}
+#scEtc .eah td{padding:8px 12px;border:0}#scEtc .eauto{display:block;font-style:normal;font-size:12.5px;color:#1f6fd6;background:#eaf2fd;border-radius:8px;padding:7px 12px}
 /* 오늘 배차 현황 (70005306 계정만) — 위 띠 오른쪽 끝 */
 .dsum{display:flex;align-items:center;gap:10px;font:inherit;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:6px 14px 6px 8px;cursor:pointer;text-align:left;height:80px;box-sizing:border-box;align-self:center;flex:none}
 .dsum[hidden]{display:none!important}
@@ -1868,7 +1869,7 @@ body.cap .shiph .shpk i{display:none}
     <button type="button" data-pg="sum" class="sumbtn" style="--dc:#43a9a0"><i></i><span>월별 실적 요약</span></button>
     <button type="button" data-pg="pb" class="sumbtn" style="--dc:#43a9a0"><i></i><span>선ㆍ미청구</span></button>
     <button type="button" data-pg="hc" class="sumbtn" style="--dc:#43a9a0"><i></i><span>월별 하역 비용</span></button>
-    <button type="button" id="sjDock" class="sumbtn" style="--dc:#f0a020"><i></i><span>완주센터 견적</span></button><input type="file" id="bkFile" accept=".json,application/json" hidden>
+    <button type="button" id="sjDock" class="sumbtn" style="--dc:#43a9a0"><i></i><span>완주센터 견적</span></button><input type="file" id="bkFile" accept=".json,application/json" hidden>
     <div class="dkh inv-h" id="invH" hidden><b>거래명세서</b></div>
     <div class="invbox" id="invBox" hidden>
       <button type="button" class="invbtn" id="invBtn" hidden>📂 거래명세서 넣기</button><input type="file" id="invFile" accept=".pdf,application/pdf" multiple hidden>
@@ -3897,7 +3898,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.
   const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   const today=()=>ymd(new Date());
   const md=s=>{const [y,m,d]=s.split("-");return `${+m}월 ${+d}일`;};
-  const badge=()=>{const d=me()?load():{todo:[],done:[]};const t0=today(),late=d.todo.filter(x=>x.due&&x.due<t0).length;sum.innerHTML=`<span>할 일 <b>${d.todo.length}</b>건</span><i></i><span>완료 <b>${d.done.length}</b>건</span><i></i><span class="late">미완료 <b>${late}</b>건</span>`;
+  const badge=()=>{const d=me()?load():{todo:[],done:[]};const t0=today(),late=d.todo.filter(x=>x.due&&x.due<t0).length,all=d.todo.length+d.done.length;   // 할 일 = 전체 · 미완료 = 할 일 − 완료
+    sum.innerHTML=`<span>할 일 <b>${all}</b>건</span><i></i><span>완료 <b>${d.done.length}</b>건</span><i></i><span class="late" title="${late?`그중 기한 지난 일 ${late}건`:"아직 안 끝낸 일"}">미완료 <b>${d.todo.length}</b>건</span>`;
     sum.classList.toggle("has",d.todo.length>0);btn.hidden=sum.hidden=!me();};
   function dueTag(due){if(!due)return "";const t=today();
     const cls=due<t?"late":due===t?"today":"";const lab=due===t?"오늘까지":due<t?`${md(due)} 지남`:`${md(due)}까지`;
@@ -4021,7 +4023,6 @@ Object.keys(SCH_DEFAULT).forEach(m=>{if(!SCH[m]||!SCH[m].at)SCH[m]=SCH_DEFAULT[m
 const SCH_ST=[["완료","#12a150"],["작업중","#2f80ed"],["예정","#e8890c"]],SCH_C=Object.fromEntries(SCH_ST);
 let schFil="all",schQ="";
 const schM=()=>$("closeMon").value;
-const schD=m=>SCH[m]||(SCH[m]={rows:[],etc:[]});
 const sAmtOf=r=>(+r.price>0)?Math.round((+r.qty||0)*(+r.price)+(+r.extra||0)):Math.round(+r.amt||0);
 const nfmt=v=>{v=+v||0;return v?v.toLocaleString("ko-KR",{maximumFractionDigits:2}):"";};
 const nparse=t=>{const v=parseFloat(String(t==null?"":t).replace(/[^\d.\-]/g,""));return isFinite(v)?v:0;};
@@ -4031,13 +4032,30 @@ const eokT=v=>{v=+v||0;const a=Math.abs(v);return a>=1e8?(v/1e8).toFixed(1).repl
 const dshow=v=>{if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v))return "";const d=new Date(v+"T00:00");return `${d.getMonth()+1}/${d.getDate()}<small>${"일월화수목금토"[d.getDay()]}</small>`;};
 /* 고친 내용은 「데이터 저장하기」를 눌러야 저장돼요 (그 전엔 이 화면에만 있어요) */
 const schDirty=new Set();
+/* 기타 매출 : 아직 안 채운 달은 바로 앞달 항목 · 금액을 그대로 가져와요 (비고는 비워요)
+   · 담당자가 금액 · 비고를 고쳐 「데이터 저장하기」를 누르면 그 달 것으로 굳고, 다음 달은 그걸 이어받아요
+   · 2026년 12월부터는 「서교해운 선석사용료」를 빼요 */
+const etcReal=e=>!!(String(e&&e.label||"").trim()||+(e&&e.amt));
+const etcDrop=(m,e)=>m>="2026-12"&&/서교\s*해운/.test(e.label||"")&&/선석/.test(e.label||"");
+const prevYm=m=>{let[y,mo]=m.split("-").map(Number);mo--;if(!mo){mo=12;y--;}return y+"-"+String(mo).padStart(2,"0");};
+function etcSrc(m){for(let p=prevYm(m),i=0;i<36&&p>="2026-07";p=prevYm(p),i++){const d=SCH[p];if(!d)continue;
+    const E=(d.etc||[]).filter(etcReal);if(E.length||d.etcInit)return {m:p,E};}return null;}
+const etcFixQ=new Set();
+function etcAuto(m,d){if(!d.etc)d.etc=[];
+  if(d.etc.some(e=>etcDrop(m,e))){d.etc=d.etc.filter(e=>!etcDrop(m,e));
+    if(d.at&&!schDirty.has(m)&&!etcFixQ.has(m)){etcFixQ.add(m);setTimeout(()=>{etcFixQ.delete(m);d.at=new Date().toISOString();   // 팀 시트에서도 빠지게 바로 저장
+      try{localStorage.setItem(LS_SCH,JSON.stringify(SCH));}catch(_){}document.dispatchEvent(new CustomEvent("sb-sch",{detail:m}));},0);}}
+  if(!d.etcInit&&!d.etc.some(etcReal)){const S=etcSrc(m);
+    if(S&&S.E.length)d.etc=S.E.filter(e=>!etcDrop(m,e)).map(e=>({id:sid("e"),label:e.label,amt:+e.amt||0,note:"",mgr:e.mgr||"",auto:S.m}));}
+}
+const schD=m=>{const d=SCH[m]||(SCH[m]={rows:[],etc:[]});etcAuto(m,d);return d;};
 const schOrd=(a,b)=>{const k=r=>(r.eta||"9999")+"|"+(r.end||"9999")+"|"+(r.ship||"");return k(a)<k(b)?-1:k(a)>k(b)?1:0;};
 function schSave(m){schDirty.add(m);schBtn();}
 function schBtn(){const b=$("scSave");if(!b)return;const n=schDirty.size;b.classList.toggle("dirty",n>0);
   b.innerHTML=n?`💾 데이터 저장하기<em>저장 전${n>1?` · ${n}개 달`:""}</em>`:"💾 데이터 저장하기";}
 function schCommit(){if(!schDirty.size){toast("바뀐 내용이 없어요","이미 저장돼 있어요");return;}
   const ms=[...schDirty].sort(),t=new Date().toISOString();
-  ms.forEach(m=>{const d=SCH[m];if(!d)return;d.rows.sort(schOrd);d.by=meNm();d.at=t;});
+  ms.forEach(m=>{const d=SCH[m];if(!d)return;d.rows.sort(schOrd);d.by=meNm();d.at=t;d.etcInit=true;(d.etc||[]).forEach(e=>delete e.auto);});
   try{localStorage.setItem(LS_SCH,JSON.stringify(SCH));}catch(e){toast("저장하지 못했어요","브라우저 저장 공간이 모자라요",true);return;}
   schDirty.clear();ms.forEach(m=>document.dispatchEvent(new CustomEvent("sb-sch",{detail:m})));schBtn();drawSch();
   toast("입항 스케쥴을 저장했어요",ms.map(m=>`${+m.slice(5)}월`).join(", ")+" · 팀 공유가 켜져 있으면 다른 PC에도 퍼져요");}
@@ -4093,7 +4111,7 @@ function drawSch(){const m=schM(),d=schD(m),T=schTot(d),box=$("pgSch");if(!box)r
   $("scTbl").querySelectorAll("tbody.sg").forEach(t=>t.remove());$("scTbl").querySelector("tfoot").insertAdjacentHTML("beforebegin",h);
   $("scEtc").innerHTML=(d.etc||[]).map(e=>`<tr data-eid="${e.id}"><td>${tin(e,"label","항목")}</td><td class="r">${nin(e,"amt")}</td><td>${tin(e,"mgr","담당자","m")}</td><td>${tin(e,"note")}</td>
     <td class="c"><button type="button" class="sx" data-edel title="지우기" aria-label="지우기">✕</button></td></tr>`).join("")
-    +`<tr class="sub"><td><div class="sbx"><button type="button" class="sadd" data-eadd>＋ 항목 추가</button><span>기타 소계</span></div></td><td class="r" data-sa="etc">${eok(T.etc)}</td><td colspan="3"></td></tr>`;
+    +(()=>{const A=(d.etc||[]).find(e=>e.auto);return A?`<tr class="eah"><td colspan="5"><em class="eauto">↻ ${+String(A.auto).slice(5)}월 항목 · 금액을 그대로 가져왔어요. 바뀐 금액 · 비고만 고쳐서 「데이터 저장하기」를 눌러 주세요</em></td></tr>`:"";})()+`<tr class="sub"><td><div class="sbx"><button type="button" class="sadd" data-eadd>＋ 항목 추가</button><span>기타 소계</span></div></td><td class="r" data-sa="etc">${eok(T.etc)}</td><td colspan="3"></td></tr>`;
   schFoot(T);
   schMeta();}
 function schRow(id){const d=schD(schM());return d.rows.find(r=>r.id===id);}
