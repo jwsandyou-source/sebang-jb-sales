@@ -1405,6 +1405,29 @@ body.cap .closehd .mnav{visibility:hidden}
 .hdw-f{font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
 .hdw-e{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px;text-align:center;background:light-dark(#fff,#0b1a28);border-radius:10px;color:var(--mute);font-size:13.5px}.hdw-e b{color:var(--ink);font-size:14.5px}
 .hdw-al{display:flex;align-items:center;gap:10px;font-size:13.5px;color:light-dark(#8a4b00,#ffd18a);background:light-dark(#fff6e6,#2e2410);border:1px solid light-dark(#f8dcaa,#5a4416);border-radius:10px;padding:9px 14px}.hdw-al[hidden]{display:none}.hdw-al b{font-size:12px;font-weight:800;color:#fff;background:#f59e0b;border-radius:999px;padding:2px 9px;white-space:nowrap}
+
+/* 한 줄 막대형 */
+.hdw .hdw-g{display:flex;flex-direction:column;gap:0;border:1px solid light-dark(#e3eaf0,#1f3446);border-radius:12px;background:light-dark(#fff,#0b1a28);overflow:hidden}
+.hdw .hdw-g:has(> .hdw-e:only-child){border:0;background:none}
+.hdw-row{display:grid;grid-template-columns:minmax(230px,1.35fr) minmax(200px,1.9fr) 92px 92px 92px minmax(170px,1.1fr) minmax(150px,1fr);align-items:center;gap:14px;padding:9px 16px;border-top:1px solid light-dark(#eef2f6,#1a2c3e);font-size:13.5px}
+.hdw-row:first-child{border-top:0}
+.hdw-row.hd{padding:7px 16px;background:light-dark(#f6f8fb,#0e2030);font-size:12px;font-weight:600;color:var(--mute)}
+.hdw-row:not(.hd):hover{background:light-dark(#f8fafd,#0f2233)}
+.r-n{min-width:0;display:flex;flex-direction:column;gap:2px}
+.r-n>div{display:flex;align-items:center;gap:7px;min-width:0}
+.r-n b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-n em{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--pc);white-space:nowrap}
+.r-n small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-bar{display:flex;align-items:center;gap:10px}
+.r-bar .trk{flex:1;height:12px;border-radius:999px;background:light-dark(#e9eef3,#1c3044);overflow:hidden}
+.r-bar .trk i{display:block;height:100%;border-radius:999px;background:var(--pc);min-width:0}
+.r-bar b{width:44px;text-align:right;font-size:15px;font-weight:800;color:var(--pc);font-variant-numeric:tabular-nums}
+.r-v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.r-v.ov{color:var(--acc)}
+.hdw-row.hd .r-v{font-weight:600}.hdw-row.hd>div:nth-child(6){padding-left:12px}
+.r-p{display:flex;flex-wrap:wrap;gap:3px 10px;min-width:0;padding-left:12px}
+.r-p span{white-space:nowrap;font-weight:600}.r-p i{font-style:normal;font-weight:400;color:var(--mute);font-size:11.5px;margin-right:4px}.r-p .e{color:var(--mute);font-weight:400}
+.r-f{font-size:12px;color:var(--mute);line-height:1.45}
+@media (max-width:1250px){.hdw-row{grid-template-columns:minmax(200px,1.3fr) minmax(160px,1.6fr) 84px 84px 84px minmax(150px,1fr)}.hdw-row .r-f{display:none}}
 .hdw-lk{font:inherit;background:none;border:0;color:var(--sea2);font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
 @media screen, print and (min-width:1641px){body.pg-home .hdw{width:calc(100% + (calc(var(--vw,1vw)*100) - 1400px)/2 - 18px)}}
 .dwtip{position:fixed;z-index:6000;pointer-events:none;background:#0f2233;color:#fff;font-size:12.5px;line-height:1.55;padding:9px 12px;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.25);max-width:320px;display:none}
@@ -4848,15 +4871,15 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   /* 감독 이름 : 파일에서 직접 읽었으면 칸별로, 메일 자동분은 「본선 · 선내 · 육상」 순서로 이어져 와요 */
   function crew(x){if(!x)return [];if(x.sv1!=null||x.sv2!=null||x.sv3!=null)return [["본선감독",x.sv1],["선내감독",x.sv2],["육상감독",x.sv3]].filter(a=>a[1]);
     const p=String(x.sup||"").split("·").map(s=>s.trim()).filter(Boolean);return p.length?[["본선감독",p[0]]].concat(p.length>1?[["선내·육상",p.slice(1).join(", ")]]:[]):[];}
-  function card(o){const p=o.bl>0?Math.max(0,Math.min(1,o.cum/o.bl)):0,c=o.done?"#2f7fe0":pc(p);
-    const ppl=(o.crew||[]).map(([k,v])=>`<div><i>${k}</i><b>${escA(v)}</b></div>`).join("")+(o.sv?`<div><i>검정사</i><b>${escA(o.sv)}</b></div>`:"");
-    return `<article class="hdw-c${o.done?" done":""}" style="--pc:${c}" data-tip="${escA(o.tip||"")}">
-      <div class="hdw-top"><span class="hdw-b">${escA(o.berth||"")}</span>${o.badge?`<span class="hdw-st">${o.badge}</span>`:""}</div>
-      ${ring(p,c)}
-      <div class="hdw-n"><b>${escA(o.ship)}</b><span><i>화주</i>${escA(o.owner||"-")}</span><span><i>화물</i>${escA(o.cargo||"-")}</span></div>
-      <div class="hdw-q"><div><i>B/L량</i><b>${W(o.bl)}</b></div><div><i>작업량</i><b>${W(o.cum)}</b></div><div><i>잔량</i><b class="${o.rem<0?"ov":""}">${o.rem<0?"+"+W(-o.rem):W(Math.max(0,o.rem))}</b></div></div>
-      ${ppl?`<div class="hdw-p">${ppl}</div>`:`<div class="hdw-p e">감독 정보 없음</div>`}
-      ${o.foot?`<div class="hdw-f">${o.foot}</div>`:""}</article>`;}
+  function card(o){const p=o.bl>0?Math.max(0,Math.min(1,o.cum/o.bl)):0,c=o.done?"#2f7fe0":pc(p),pt=Math.round(p*100);
+    const crw=(o.crew||[]).map(([k,v])=>`<span><i>${k.replace("감독","")}</i>${escA(v)}</span>`).join("")+(o.sv?`<span><i>검정</i>${escA(o.sv)}</span>`:"");
+    return `<div class="hdw-row${o.done?" done":""}" style="--pc:${c}" data-tip="${escA(o.tip||"")}">
+      <div class="r-n"><div><b>${escA(o.ship)}</b>${o.badge?`<em>${o.badge}</em>`:""}</div><small>${escA(o.berth||"")}${o.berth?" · ":""}화주 ${escA(o.owner||"-")} · 화물 ${escA(o.cargo||"-")}</small></div>
+      <div class="r-bar"><div class="trk"><i style="width:${pt}%"></i></div><b>${pt}%</b></div>
+      <div class="r-v">${W(o.bl)}</div><div class="r-v">${W(o.cum)}</div><div class="r-v${o.rem<0?" ov":""}">${o.rem<0?"+"+W(-o.rem):W(Math.max(0,o.rem))}</div>
+      <div class="r-p">${crw||'<span class="e">-</span>'}</div>
+      <div class="r-f">${o.foot||""}</div></div>`;}
+  const HEAD=`<div class="hdw-row hd"><div>모선 · 화주 · 화물</div><div>진행률</div><div class="r-v">B/L량</div><div class="r-v">작업량</div><div class="r-v">잔량</div><div>감독 · 검정사</div><div class="r-f">일정</div></div>`;
   function draw(){const box=$("dwBody"),pb=$("dwPrevBody");if(!box)return;
     const ks=D&&D.days?Object.keys(D.days).sort():[],di=$("dwDate");
     
@@ -4882,11 +4905,11 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
         tip:`<b>${escA(x.ship)}</b> <span class="m">${escA(x.berth)}</span><br>${escA(x.cargo)} · ${escA(x.owner)}<br>B/L ${W(x.bl)}톤 · 작업 ${W(cum)}톤 · 잔량 ${W(Math.max(0,x.rem))}톤${x.eta?`<br><span class="m">입항 ${md(x.eta)}</span>`:""}`};});
     const S=T.reduce((a,o)=>(a.bl+=o.bl,a.cum+=o.cum,a.rem+=Math.max(0,o.rem),a),{bl:0,cum:0,rem:0});
     $("dwSum").innerHTML=T.length?`<span>오늘 <b>${T.length}</b>척</span><span>B/L <b>${W(S.bl)}</b>톤</span><span>작업 <b>${W(S.cum)}</b>톤</span><span>잔량 <b>${W(S.rem)}</b>톤</span>`:"";
-    box.innerHTML=T.length?T.map(card).join(""):`<div class="hdw-e"><b>이날 본선 작업 예정이 없어요</b></div>`;
+    box.innerHTML=T.length?HEAD+T.map(card).join(""):`<div class="hdw-e"><b>이날 본선 작업 예정이 없어요</b></div>`;
     /* 전일 작업 종료 모선 */
     const P=d.ships.map(o=>Object.assign({},o,{out:false})).concat(d.outs.map(o=>Object.assign({},o,{out:true}))).filter(o=>o.end===yd&&o.done);
     $("dwPrevMeta").innerHTML=`${dOf(yd)} 작업 종료 · <b>${P.length}</b>척`;
-    pb.innerHTML=P.length?P.map(o=>{const w=byShip(last,o.ship);
+    pb.innerHTML=P.length?HEAD+P.map(o=>{const w=byShip(last,o.ship);
       return card({ship:o.ship,berth:o.berth,cargo:o.cargo,owner:o.owner,bl:o.bl,cum:o.cum,rem:o.rem,done:true,crew:crew(w),sv:o.sv,
         badge:o.out?"외주 · 작업종료":"작업종료",foot:[o.start&&`${md(o.start)} ~ ${md(o.end)}`,o.hours&&escA(o.hours),o.day>0?`전일 ${W(o.day)}톤`:""].filter(Boolean).join(" · "),
         tip:`<b>${escA(o.ship)}</b> <span class="m">${escA(o.berth)}</span><br>${escA(o.cargo)} · ${escA(o.owner)} · ${escA(o.kind||"")}<br>B/L ${W(o.bl)}톤 · 누계 ${W(o.cum)}톤${o.note?`<br>${escA(o.note)}`:""}`});}).join("")
